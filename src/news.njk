@@ -1,0 +1,14 @@
+---
+layout: base.njk
+title: News
+permalink: /news/
+---
+<section style="padding-top:40px">
+  <span class="eyebrow"><span class="pulse"></span>Updated {{ news.updated | when }}</span>
+  <h1>Cricket and football news</h1>
+  <p class="lede">The latest from BBC Sport and ESPNcricinfo, collected automatically.</p>
+</section>
+<div class="grid two">
+  <div><h2>🏏 Cricket</h2><ul class="list">{% for h in news.cricket %}<li class="reveal"><a href="{{ h.link }}" target="_blank" rel="noopener"><b>{{ h.title }}</b></a><div class="meta">{{ h.source }} · {{ h.date | ago }}</div></li>{% endfor %}</ul></div>
+  <div><h2>⚽ Football</h2><ul class="list">{% for h in news.football %}<li class="reveal"><a href="{{ h.link }}" target="_blank" rel="noopener"><b>{{ h.title }}</b></a><div class="meta">{{ h.source }} · {{ h.date | ago }}</div></li>{% endfor %}</ul></div>
+</div>

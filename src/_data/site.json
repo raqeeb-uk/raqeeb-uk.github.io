@@ -1,0 +1,16 @@
+{
+  "name": "Raqeeb",
+  "tagline": "Young cricketer on the road to professional cricket. Batting, bowling, training and the game's latest news.",
+  "footer": "Cricketer in the making",
+  "icon": "🏏",
+  "accent1": "#16a34a",
+  "accent2": "#0ea5e9",
+  "accent3": "#facc15",
+  "searchable": false,
+  "nav": [
+    { "label": "Home", "url": "/" },
+    { "label": "My cricket", "url": "/cricket/" },
+    { "label": "Road to pro", "url": "/road-to-pro/" },
+    { "label": "News", "url": "/news/" }
+  ]
+}

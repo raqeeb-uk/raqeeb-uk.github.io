@@ -1,0 +1,55 @@
+---
+layout: base.njk
+title: My cricket
+permalink: /cricket/
+---
+{% set s = cricket.matches | season %}{% set hasExample = cricket.matches | selectattr('example') | length %}
+<section style="padding-top:40px">
+  <span class="eyebrow">Season stats</span>
+  <h1>My cricket</h1>
+  <p class="lede">{{ cricket.role }} · {{ cricket.batting }} · {{ cricket.bowling }}{% if cricket.club %} · {{ cricket.club }}{% endif %}. Every match goes in the table below and the totals work themselves out.</p>
+  {% if hasExample %}<p class="note">The matches below are <b>examples</b> to show how the page works. Send real scores and they'll replace them.</p>{% endif %}
+</section>
+
+<h2>Batting</h2>
+<div class="grid four">
+  <div class="card stat c1 reveal"><span class="big">{{ s.matches }}</span><span class="lbl">Matches</span></div>
+  <div class="card stat c1 reveal"><span class="big">{{ s.runs }}</span><span class="lbl">Runs</span></div>
+  <div class="card stat c1 reveal"><span class="big">{{ s.average }}</span><span class="lbl">Average</span></div>
+  <div class="card stat c1 reveal"><span class="big">{{ s.highest }}</span><span class="lbl">Highest score</span></div>
+  <div class="card stat c1 reveal"><span class="big">{{ s.fifties }}</span><span class="lbl">Fifties</span></div>
+</div>
+<h2>Bowling and fielding</h2>
+<div class="grid four">
+  <div class="card stat c2 reveal"><span class="big">{{ s.wickets }}</span><span class="lbl">Wickets</span></div>
+  <div class="card stat c2 reveal"><span class="big">{{ s.bowlAvg }}</span><span class="lbl">Bowling average</span></div>
+  <div class="card stat c2 reveal"><span class="big">{{ s.bestBowling }}</span><span class="lbl">Best bowling</span></div>
+  <div class="card stat c3 reveal"><span class="big">{{ s.catches }}</span><span class="lbl">Catches</span></div>
+</div>
+
+<h2>Runs, match by match</h2>
+{% set maxRuns = 1 %}{% for m in cricket.matches %}{% if m.runs > maxRuns %}{% set maxRuns = m.runs %}{% endif %}{% endfor %}
+<div class="card reveal">
+  {% for m in cricket.matches | reverse %}
+  <div class="runrow"><span class="rr-lbl">{{ m.date | date }} · {{ m.opponent }}</span><div class="bar"><span style="width: {{ ((m.runs or 0) / maxRuns * 100) | round }}%"></span></div><b>{{ m.runs if m.runs != null else '-' }}{{ '*' if m.notOut }}</b></div>
+  {% endfor %}
+</div>
+
+<h2>All matches</h2>
+<div class="card table-wrap reveal">
+  <table>
+    <thead><tr><th>Date</th><th>Opponent</th><th>Format</th><th>Batting</th><th>Bowling</th><th>Catches</th><th>Result</th></tr></thead>
+    <tbody>
+    {% for m in cricket.matches %}
+      <tr><td>{{ m.date | date }}</td><td>{{ m.opponent }}{% if m.example %} <span class="draft">Example</span>{% endif %}</td><td>{{ m.format }}</td>
+        <td>{% if m.runs != null %}<b>{{ m.runs }}{{ '*' if m.notOut }}</b>{% if m.balls %} ({{ m.balls }} balls){% endif %}{% else %}-{% endif %}</td>
+        <td>{% if m.wickets != null %}<b>{{ m.wickets }}/{{ m.conceded }}</b>{% if m.overs %} ({{ m.overs }} ov){% endif %}{% else %}-{% endif %}</td>
+        <td>{{ m.catches or 0 }}</td><td><span class="chip {{ 'new' if m.result == 'Won' }}">{{ m.result }}</span></td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</div>
+<style>
+  .runrow { display: grid; grid-template-columns: minmax(140px, 220px) 1fr 3rem; gap: 12px; align-items: center; padding: 6px 0; font-size: .9rem; }
+  .runrow b { text-align: right; } .rr-lbl { color: var(--text-2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+</style>

@@ -1,0 +1,35 @@
+---
+layout: base.njk
+title: Road to pro
+permalink: /road-to-pro/
+---
+{% set done = cricket.goals | selectattr('done') | length %}
+<section style="padding-top:40px">
+  <span class="eyebrow">The plan</span>
+  <h1>Road to professional cricket</h1>
+  <p class="lede">How young players in England usually get from club cricket to a professional contract, my goals for this year, and my training week.</p>
+</section>
+
+<h2>The pathway in England</h2>
+<ol class="steps">
+  <li class="reveal here"><b>Club and school cricket</b><br><span class="muted">Junior league matches, school fixtures and nets. Runs and wickets here get you noticed.</span></li>
+  <li class="reveal"><b>District or area squads</b><br><span class="muted">Coaches pick promising players from clubs for district teams and winter training.</span></li>
+  <li class="reveal"><b>County age-group cricket</b><br><span class="muted">Under-15 and Under-17 county squads play against other counties. This is the main stage where county coaches watch.</span></li>
+  <li class="reveal"><b>County academy or emerging players programme</b><br><span class="muted">The best age-group players join the county's academy for coaching, fitness and strength work alongside school.</span></li>
+  <li class="reveal"><b>Second XI cricket</b><br><span class="muted">Academy players start playing for the county's second team against adults.</span></li>
+  <li class="reveal"><b>Professional contract</b><br><span class="muted">A rookie or professional contract with a county, then first-team cricket.</span></li>
+</ol>
+<p class="muted small-note">General guide only: every county runs its pathway slightly differently. Ask the club coach which county trials and winter programmes are open.</p>
+
+<h2>My goals {{ done }}/{{ cricket.goals.length }}</h2>
+<div class="card reveal">
+  <div class="bar" style="margin-bottom:14px"><span style="width: {{ (done / cricket.goals.length * 100) | round }}%"></span></div>
+  <ul class="goals">{% for g in cricket.goals %}<li class="{{ 'done' if g.done }}"><span aria-hidden="true">{{ '✅' if g.done else '⬜' }}</span>{{ g.text }}</li>{% endfor %}</ul>
+</div>
+
+<h2>My training week</h2>
+<div class="grid four">{% for t in cricket.training %}<div class="card reveal c{{ (loop.index0 % 4) + 1 }}"><b>{{ t.day }}</b>{% if t.example %} <span class="draft">Example</span>{% endif %}<p class="muted" style="margin:6px 0 0">{{ t.what }}</p></div>{% endfor %}</div>
+<style>
+  .goals { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; } .goals li { display: flex; gap: 10px; }
+  .goals li.done { color: var(--muted); text-decoration: line-through; } .small-note { font-size: .85rem; margin-top: 10px; }
+</style>

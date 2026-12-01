@@ -1,0 +1,28 @@
+{
+  "_readme": "Raqeeb's cricket. Add one entry to matches after each game: season totals, averages and bests are worked out automatically. runs/notOut for batting, wickets/conceded/overs for bowling, catches. Leave a field out if he didn't bat or bowl. 'example' rows show a DRAFT badge: delete them once real games are in.",
+  "role": "All-rounder",
+  "batting": "Right-handed batter",
+  "bowling": "Right-arm medium pace",
+  "club": "",
+  "ageGroup": "Under-15",
+  "heroes": ["Joe Root", "Ben Stokes", "Virat Kohli"],
+  "nextSeason": "2027-04-17",
+  "matches": [
+    { "date": "2026-08-23", "opponent": "Example CC", "format": "T20", "runs": 42, "balls": 35, "notOut": false, "overs": 4, "wickets": 2, "conceded": 21, "catches": 1, "result": "Won", "example": true },
+    { "date": "2026-08-16", "opponent": "Example Town", "format": "40 overs", "runs": 17, "balls": 22, "notOut": true, "overs": 6, "wickets": 1, "conceded": 30, "catches": 0, "result": "Lost", "example": true },
+    { "date": "2026-08-09", "opponent": "Example Park", "format": "T20", "runs": 55, "balls": 41, "notOut": false, "overs": 3, "wickets": 0, "conceded": 19, "catches": 2, "result": "Won", "example": true }
+  ],
+  "goals": [
+    { "text": "Score a fifty in a league match", "done": false },
+    { "text": "Take a 3-wicket haul", "done": false },
+    { "text": "Get picked for a county age-group squad", "done": false },
+    { "text": "Bowl 20 consecutive balls on a good length in nets", "done": false },
+    { "text": "Improve 20m sprint time", "done": false }
+  ],
+  "training": [
+    { "day": "Monday", "what": "Nets: batting against pace", "example": true },
+    { "day": "Wednesday", "what": "Bowling: line and length, 6 overs", "example": true },
+    { "day": "Friday", "what": "Fielding: catching and throwing", "example": true },
+    { "day": "Weekend", "what": "Match day, or fitness and football", "example": true }
+  ]
+}

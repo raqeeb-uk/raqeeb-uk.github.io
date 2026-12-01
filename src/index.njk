@@ -1,0 +1,57 @@
+---
+layout: base.njk
+---
+{% set s = cricket.matches | season %}{% set hasExample = cricket.matches | selectattr('example') | length %}
+<section class="hero">
+  <div>
+    <span class="eyebrow">🏏 {{ cricket.ageGroup }} · {{ cricket.role }}</span>
+    <h1>Hi, I'm <span class="grad">Raqeeb</span>.<br>I'm going to play cricket for a living.</h1>
+    <p class="lede">{{ cricket.batting }} and {{ cricket.bowling | lower }}. This is where I track every innings, every wicket and every step towards becoming a professional cricketer. I love football too.</p>
+    <div class="actions">
+      <a class="btn primary" href="/cricket/">My season stats →</a>
+      <a class="btn" href="/road-to-pro/">Road to pro</a>
+    </div>
+  </div>
+  <div class="card reveal ball-card">
+    <div class="ball" aria-hidden="true"><span></span></div>
+    <p class="muted" style="margin:14px 0 4px">Next season starts in</p>
+    <span class="countdown"><b>{{ cricket.nextSeason | daysTo }}</b> days</span>
+    <p class="muted small">{{ cricket.nextSeason | date }} (approximate)</p>
+  </div>
+</section>
+
+<section>
+  <h2>This season so far {% if hasExample %}<span class="draft">Example numbers</span>{% endif %}</h2>
+  <div class="grid four">
+    <div class="card stat c1 reveal"><span class="big">{{ s.runs }}</span><span class="lbl">Runs</span></div>
+    <div class="card stat c2 reveal"><span class="big">{{ s.average }}</span><span class="lbl">Batting average</span></div>
+    <div class="card stat c3 reveal"><span class="big">{{ s.wickets }}</span><span class="lbl">Wickets</span></div>
+    <div class="card stat c4 reveal"><span class="big">{{ s.highest }}</span><span class="lbl">Highest score</span></div>
+  </div>
+</section>
+
+<section>
+  <h2>Latest from the game</h2>
+  <div class="grid two">
+    <div class="card reveal"><h3>🏏 Cricket</h3><ul class="list">{% for h in news.cricket.slice(0, 4) %}<li><a href="{{ h.link }}" target="_blank" rel="noopener"><b>{{ h.title }}</b></a><div class="meta">{{ h.source }} · {{ h.date | ago }}</div></li>{% endfor %}</ul></div>
+    <div class="card reveal"><h3>⚽ Football</h3><ul class="list">{% for h in news.football.slice(0, 4) %}<li><a href="{{ h.link }}" target="_blank" rel="noopener"><b>{{ h.title }}</b></a><div class="meta">{{ h.source }} · {{ h.date | ago }}</div></li>{% endfor %}</ul></div>
+  </div>
+  <p class="muted"><span class="pulse"></span>Headlines updated {{ news.updated | when }}. <a href="/news/">More news →</a></p>
+</section>
+
+<section>
+  <h2>My cricket heroes</h2>
+  <div class="grid three">{% for h in cricket.heroes %}<div class="card reveal hero-card"><span class="hero-ico" aria-hidden="true">{{ ['🏏', '🔥', '⭐'][loop.index0 % 3] }}</span><b>{{ h }}</b></div>{% endfor %}</div>
+</section>
+
+<style>
+  .ball-card { text-align: center; }
+  .ball { width: 120px; height: 120px; margin: 6px auto 0; border-radius: 50%; position: relative; background: radial-gradient(circle at 35% 30%, #ff6b6b, #b91c1c 60%, #7f1d1d);
+    box-shadow: inset -10px -14px 24px rgba(0,0,0,.35), 0 12px 30px rgba(185, 28, 28, .35); animation: spin 6s linear infinite; }
+  .ball span { position: absolute; inset: 0; border-radius: 50%; border-left: 3px dashed rgba(255,255,255,.75); border-right: 3px dashed rgba(255,255,255,.75); transform: scaleX(.35); }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  @media (prefers-reduced-motion: reduce) { .ball { animation: none; } }
+  .countdown { font-size: 1.1rem; } .countdown b { font-size: 3rem; font-weight: 800; letter-spacing: -.03em; color: var(--a1); }
+  .small { font-size: .82rem; margin: 0; }
+  .hero-card { display: flex; align-items: center; gap: 12px; font-size: 1.05rem; } .hero-ico { font-size: 1.6rem; }
+</style>
