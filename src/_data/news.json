@@ -1,6 +1,12 @@
 {
-  "updated": "2026-12-01T23:32:14.492Z",
+  "updated": "2026-12-01T23:57:18.089Z",
   "cricket": [
+    {
+      "source": "ESPNcricinfo",
+      "title": "Young guns inspiring Brisbane Heat's unlikely WBBL resurgence",
+      "link": "https://www.cricinfo.com/ci/content/story/1565312.html?ex_cid=OTC-RSS",
+      "date": "2026-12-01T23:50:44.000Z"
+    },
     {
       "source": "ESPNcricinfo",
       "title": "Pakistan players to feature in ILT20 after PCB, Emirates agree strategic partnership",
@@ -138,15 +144,15 @@
       "title": "Bangladesh opt to bat in ODI series opener against South Africa",
       "link": "https://www.cricinfo.com/ci/content/story/1564887.html?ex_cid=OTC-RSS",
       "date": "2026-12-01T08:01:46.000Z"
-    },
-    {
-      "source": "BBC Sport",
-      "title": "Rew debut start of something special - Banton",
-      "link": "https://www.bbc.co.uk/sport/cricket/articles/c98r70zr38xno",
-      "date": "2026-12-01T07:54:29.000Z"
     }
   ],
   "football": [
+    {
+      "source": "BBC Sport",
+      "title": "From non-league to Premier League - Thomas-Asante relishes fairytale rise",
+      "link": "https://www.bbc.co.uk/sport/football/articles/cqe8762x3w35o",
+      "date": "2026-12-01T23:44:40.000Z"
+    },
     {
       "source": "BBC Sport",
       "title": "Lampard praises 'invaluable' match-winner Thomas-Asante",
@@ -284,12 +290,6 @@
       "title": "Entire world needs VAR explanation - Maresca",
       "link": "https://www.bbc.co.uk/sport/football/videos/c63eg0jq2x24o",
       "date": "2026-12-01T11:39:46.000Z"
-    },
-    {
-      "source": "BBC Sport",
-      "title": "'Entire world' needs to see answers from VAR - Maresca",
-      "link": "https://www.bbc.co.uk/sport/football/articles/cwr5gzn49pjzo",
-      "date": "2026-12-01T10:48:48.000Z"
     }
   ]
 }
