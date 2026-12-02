@@ -15,7 +15,7 @@ permalink: /gallery/
 {% else %}
 <div class="filters">
   <button class="tab" type="button" data-kind="all" aria-pressed="true">All {{ gallery.length + youtube.length }}</button>
-  <button class="tab" type="button" data-kind="photo" aria-pressed="false">📸 Photos {{ nPhotos }}</button>
+  {% if nPhotos %}<button class="tab" type="button" data-kind="photo" aria-pressed="false">📸 Photos {{ nPhotos }}</button>{% endif %}
   <button class="tab" type="button" data-kind="video" aria-pressed="false">🎬 Videos {{ nClips + youtube.length }}</button>
 </div>
 <div class="media-grid" id="media">
@@ -31,7 +31,7 @@ permalink: /gallery/
       <picture><source srcset="{{ g.thumb }}" type="image/webp"><img src="{{ g.fallback }}" alt="{{ g.caption }}" width="{{ g.w }}" height="{{ g.h }}" loading="lazy" decoding="async"></picture>
     </button>
     {% else %}
-    <video src="{{ g.src }}" controls playsinline preload="metadata"></video>
+    <video src="{{ g.src }}"{% if g.poster %} poster="{{ g.poster }}"{% endif %} controls playsinline preload="metadata"></video>
     {% endif %}
     <figcaption><b>{{ g.caption or 'Untitled' }}</b>{% if g.date %}<span class="muted"> · {{ g.date | date }}</span>{% endif %}</figcaption>
   </figure>

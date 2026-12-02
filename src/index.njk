@@ -11,13 +11,36 @@ layout: base.njk
       <a class="btn" href="/road-to-pro/">Road to pro</a>
     </div>
   </div>
+  {% set clips = [] %}{% for g in gallery %}{% if g.kind == 'video' %}{% set clips = (clips.push({ src: g.src, poster: g.poster, caption: g.caption, date: (g.date | date) }), clips) %}{% endif %}{% endfor %}
+  {% if clips.length %}{% set c0 = clips[0] %}
   <figure class="hero-clip reveal">
-    <a href="/gallery/" aria-label="Indoor nets batting, 28 Nov 2026. More videos and photos">
-      <video src="/media/2026-11-28%20Indoor%20nets%20batting%201.mp4" autoplay muted loop playsinline preload="metadata"></video>
+    <a href="/gallery/" aria-label="Watch more videos and photos">
+      <video src="{{ c0.src }}"{% if c0.poster %} poster="{{ c0.poster }}"{% endif %} autoplay muted playsinline preload="metadata"{% if clips.length == 1 %} loop{% endif %}></video>
     </a>
-    <figcaption><span class="pulse"></span>Indoor nets · 28 Nov 2026 · <a href="/gallery/">More videos and photos →</a></figcaption>
-    <script>if (matchMedia('(prefers-reduced-motion: reduce)').matches) { const v = document.querySelector('.hero-clip video'); v.removeAttribute('autoplay'); v.pause(); v.controls = true; }</script>
+    <figcaption><span class="pulse"></span><span class="clip-cap">{{ c0.caption }}{% if c0.date %} · {{ c0.date }}{% endif %}</span> · <a href="/gallery/">More videos and photos →</a></figcaption>
+    <script type="application/json" id="hero-clips">{{ clips | dump | safe }}</script>
+    <script>
+    // A different clip each visit (never the one shown last time), then the next one each time a clip ends
+    (() => {
+      const v = document.querySelector('.hero-clip video'), cap = document.querySelector('.hero-clip .clip-cap');
+      const clips = JSON.parse(document.getElementById('hero-clips').textContent);
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) { v.removeAttribute('autoplay'); v.pause(); v.controls = true; return; }
+      if (clips.length < 2) return;
+      let last = -1; try { last = +localStorage.getItem('hero-clip'); } catch {}
+      let i = Math.floor(Math.random() * (clips.length - 1)); if (i >= last && last >= 0) i++;
+      const show = (n) => {
+        i = (n + clips.length) % clips.length; const c = clips[i];
+        v.poster = c.poster || ''; v.src = c.src; v.play().catch(() => {});
+        cap.textContent = c.caption + (c.date ? ` · ${c.date}` : '');
+        try { localStorage.setItem('hero-clip', i); } catch {}
+      };
+      show(i);
+      v.addEventListener('ended', () => show(i + 1));
+      v.addEventListener('error', () => show(i + 1), { once: false });
+    })();
+    </script>
   </figure>
+  {% endif %}
 </section>
 
 {% set s26 = stats.seasons['2026'] %}
@@ -50,7 +73,7 @@ layout: base.njk
 {% if gallery.length or youtube.length %}
 <section>
   <h2>Latest photos and videos</h2>
-  <div class="grid four">{% for g in gallery.slice(0, 4) %}<a class="card mini-media reveal" href="/gallery/">{% if g.kind == 'photo' %}<img src="{{ g.thumb }}" alt="{{ g.caption }}" loading="lazy">{% else %}<span class="play" aria-hidden="true">▶</span>{% endif %}<span>{{ g.caption }}</span></a>{% endfor %}</div>
+  <div class="grid four">{% for g in gallery.slice(0, 4) %}<a class="card mini-media reveal" href="/gallery/">{% if g.kind == 'photo' %}<img src="{{ g.thumb }}" alt="{{ g.caption }}" loading="lazy">{% elif g.poster %}<span class="vthumb"><img src="{{ g.poster }}" alt="{{ g.caption }}" loading="lazy"><span class="play-dot" aria-hidden="true">▶</span></span>{% else %}<span class="play" aria-hidden="true">▶</span>{% endif %}<span>{{ g.caption }}</span></a>{% endfor %}</div>
   <p><a href="/gallery/">All photos and videos →</a></p>
 </section>
 {% endif %}
@@ -94,4 +117,6 @@ layout: base.njk
   .hero-card { display: flex; align-items: center; gap: 14px; font-size: 1.05rem; color: var(--text); transition: transform .2s, border-color .2s; } .hero-card:hover { text-decoration: none; transform: translateY(-3px); border-color: var(--a1); } .hero-ico { font-size: 1.8rem; } .hero-note { display: block; font-size: .82rem; color: var(--muted); } .hero-go { margin-left: auto; font-size: .82rem; font-weight: 700; color: var(--a1); white-space: nowrap; }
   .mini-media { padding: 0; overflow: hidden; color: var(--text); display: flex; flex-direction: column; } .mini-media img { width: 100%; aspect-ratio: 4/3; object-fit: cover; display: block; }
   .mini-media span:last-child { padding: 8px 12px; font-size: .88rem; font-weight: 600; } .mini-media .play { aspect-ratio: 4/3; display: grid; place-items: center; font-size: 2rem; background: var(--surface-2); }
+  .vthumb { position: relative; display: block; } .vthumb img { width: 100%; aspect-ratio: 4/3; object-fit: cover; display: block; }
+  .play-dot { position: absolute; inset: 0; margin: auto; width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; background: rgba(0,0,0,.55); color: #fff; font-size: 1rem; padding: 0 !important; }
 </style>
