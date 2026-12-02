@@ -14,29 +14,57 @@ layout: base.njk
   {% set clips = [] %}{% for g in gallery %}{% if g.kind == 'video' %}{% set clips = (clips.push({ src: g.src, poster: g.poster, caption: g.caption, date: (g.date | date) }), clips) %}{% endif %}{% endfor %}
   {% if clips.length %}{% set c0 = clips[0] %}
   <figure class="hero-clip reveal">
-    <a href="/gallery/" aria-label="Watch more videos and photos">
-      <video src="{{ c0.src }}"{% if c0.poster %} poster="{{ c0.poster }}"{% endif %} autoplay muted playsinline preload="metadata"{% if clips.length == 1 %} loop{% endif %}></video>
-    </a>
+    <div class="clip-box">
+      <video{% if c0.poster %} poster="{{ c0.poster }}"{% endif %} muted autoplay playsinline webkit-playsinline disablepictureinpicture preload="auto" data-first="{{ c0.src }}"{% if clips.length == 1 %} loop{% endif %}></video>
+      <button class="clip-play" type="button" aria-label="Play video" hidden>▶</button>
+      <button class="clip-sound" type="button" aria-label="Turn sound on" aria-pressed="false">🔇 <span>Tap for sound</span></button>
+    </div>
     <figcaption><span class="pulse"></span><span class="clip-cap">{{ c0.caption }}{% if c0.date %} · {{ c0.date }}{% endif %}</span> · <a href="/gallery/">More videos and photos →</a></figcaption>
     <script type="application/json" id="hero-clips">{{ clips | dump | safe }}</script>
     <script>
-    // A different clip each visit (never the one shown last time), then the next one each time a clip ends
+    // Plays a different clip each visit (never the one shown last time), then the next one each time a clip ends.
+    // Phones only autoplay silent, inline video, and the in-app browsers (WhatsApp, Instagram) are strict about it,
+    // so: muted is set in code too, play() is retried as the video loads and when it scrolls into view, and if the
+    // phone still refuses (e.g. Low Power Mode) the first touch anywhere starts it. Tapping the video plays/pauses.
     (() => {
-      const v = document.querySelector('.hero-clip video'), cap = document.querySelector('.hero-clip .clip-cap');
+      const v = document.querySelector('.hero-clip video'), cap = document.querySelector('.hero-clip .clip-cap'), btn = document.querySelector('.clip-play');
       const clips = JSON.parse(document.getElementById('hero-clips').textContent);
-      if (matchMedia('(prefers-reduced-motion: reduce)').matches) { v.removeAttribute('autoplay'); v.pause(); v.controls = true; return; }
-      if (clips.length < 2) return;
-      let last = -1; try { last = +localStorage.getItem('hero-clip'); } catch {}
-      let i = Math.floor(Math.random() * (clips.length - 1)); if (i >= last && last >= 0) i++;
+      v.muted = true; v.defaultMuted = true; v.playsInline = true;
+      const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      let i = 0, last = -1;
+      try { last = +(localStorage.getItem('hero-clip') ?? -1); } catch {}
+      if (clips.length > 1) { i = Math.floor(Math.random() * (clips.length - 1)); if (last >= 0 && i >= last) i++; }
+      const tryPlay = () => { if (calm) return; const p = v.play(); if (p) p.then(() => { btn.hidden = true; }, () => { btn.hidden = false; }); };
       const show = (n) => {
         i = (n + clips.length) % clips.length; const c = clips[i];
-        v.poster = c.poster || ''; v.src = c.src; v.play().catch(() => {});
+        if (c.poster) v.poster = c.poster;
+        v.src = c.src; v.load();
         cap.textContent = c.caption + (c.date ? ` · ${c.date}` : '');
         try { localStorage.setItem('hero-clip', i); } catch {}
+        tryPlay();
       };
-      show(i);
+      ['loadeddata', 'canplay'].forEach((e) => v.addEventListener(e, () => { if (v.paused) tryPlay(); }));
+      v.addEventListener('playing', () => { btn.hidden = true; });
+      v.addEventListener('pause', () => { if (!v.ended) btn.hidden = false; });
       v.addEventListener('ended', () => show(i + 1));
-      v.addEventListener('error', () => show(i + 1), { once: false });
+      v.addEventListener('error', () => { if (clips.length > 1) show(i + 1); });
+      new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting && v.paused) tryPlay(); })).observe(v);
+      const kick = () => { if (v.paused && !calm) v.play().catch(() => {}); };
+      ['touchstart', 'pointerdown', 'scroll', 'keydown'].forEach((e) => addEventListener(e, kick, { once: true, passive: true }));
+      let justUnmuted = false;
+      const toggle = () => { if (justUnmuted) return; if (v.paused) v.play().then(() => { btn.hidden = true; }).catch(() => {}); else v.pause(); };
+      v.addEventListener('click', toggle); btn.addEventListener('click', toggle);
+      // Sound: browsers only allow it after the visitor taps the page, so the first tap anywhere turns it on.
+      const snd = document.querySelector('.clip-sound');
+      const paintSnd = () => { snd.innerHTML = v.muted ? '🔇 <span>Tap for sound</span>' : '🔊'; snd.setAttribute('aria-pressed', String(!v.muted)); snd.setAttribute('aria-label', v.muted ? 'Turn sound on' : 'Turn sound off'); };
+      const setSound = (on) => { v.muted = !on; if (on && v.paused) v.play().catch(() => {}); paintSnd(); };
+      let soundAsked = false;
+      snd.addEventListener('click', (e) => { e.stopPropagation(); soundAsked = true; setSound(v.muted); });
+      const firstTap = (e) => { if (soundAsked || e.target.closest('.clip-sound')) return; soundAsked = true; justUnmuted = true; setTimeout(() => { justUnmuted = false; }, 400); setSound(true); };
+      ['click', 'touchend', 'keydown'].forEach((t) => addEventListener(t, firstTap, { once: true, capture: true }));
+      v.addEventListener('volumechange', paintSnd);
+      if (calm) { btn.hidden = false; }
+      show(i);
     })();
     </script>
   </figure>
@@ -99,9 +127,15 @@ layout: base.njk
 
 <style>
   .hero-clip { margin: 0; justify-self: end; width: min(100%, 440px); }
-  .hero-clip > a { display: block; border-radius: 22px; overflow: hidden; transition: transform .25s;
+  .clip-box { position: relative; }
+  .clip-sound { position: absolute; right: 12px; bottom: 12px; z-index: 2; border: 0; cursor: pointer; font: inherit; font-size: .9rem; font-weight: 700;
+    color: #fff; background: rgba(0,0,0,.6); padding: 8px 12px; border-radius: 999px; backdrop-filter: blur(6px); box-shadow: 0 0 0 2px color-mix(in srgb, var(--a1) 60%, transparent); }
+  .clip-sound span { font-size: .82rem; }
+  .clip-play { position: absolute; inset: 0; margin: auto; width: 76px; height: 76px; border-radius: 50%; border: 0; cursor: pointer;
+    background: rgba(0,0,0,.55); color: #fff; font-size: 1.8rem; box-shadow: 0 0 0 3px color-mix(in srgb, var(--a1) 70%, transparent); }
+  .clip-box { display: block; border-radius: 22px; overflow: hidden; transition: transform .25s;
     box-shadow: 0 18px 44px rgba(0,0,0,.45), 0 0 0 3px color-mix(in srgb, var(--a1) 55%, transparent), 0 0 40px color-mix(in srgb, var(--a2) 25%, transparent); }
-  .hero-clip > a:hover { transform: translateY(-3px) scale(1.01); }
+  .clip-box video { cursor: pointer; }
   .hero-clip video { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; background: #000; }
   .hero-clip figcaption { margin-top: 12px; font-size: .9rem; color: var(--text-2); text-align: center; } .hero-clip figcaption a { font-weight: 700; }
   @media (max-width: 820px) { .hero-clip { justify-self: stretch; width: 100%; } }
