@@ -58,8 +58,8 @@ layout: base.njk
 </section>
 
 <section>
-  <h2>My cricket heroes</h2>
-  <div class="grid three">{% for h in cricket.heroes %}<div class="card reveal hero-card"><span class="hero-ico" aria-hidden="true">{{ ['🏏', '🔥', '⭐'][loop.index0 % 3] }}</span><b>{{ h }}</b></div>{% endfor %}</div>
+  <h2>My cricket hero{{ 'es' if cricket.heroes.length > 1 }}</h2>
+  <div class="grid three">{% for h in cricket.heroes %}<a class="card reveal hero-card" href="{{ h.url }}" target="_blank" rel="noopener"><span class="hero-ico" aria-hidden="true">⭐</span><span><b>{{ h.name }}</b>{% if h.note %}<span class="hero-note">{{ h.note }}</span>{% endif %}</span><span class="hero-go">Profile on ESPNcricinfo ↗</span></a>{% endfor %}</div>
 </section>
 
 <style>
@@ -71,7 +71,7 @@ layout: base.njk
   @media (prefers-reduced-motion: reduce) { .ball { animation: none; } }
   .countdown { font-size: 1.1rem; } .countdown b { font-size: 3rem; font-weight: 800; letter-spacing: -.03em; color: var(--a1); }
   .small { font-size: .82rem; margin: 0; }
-  .hero-card { display: flex; align-items: center; gap: 12px; font-size: 1.05rem; } .hero-ico { font-size: 1.6rem; }
+  .hero-card { display: flex; align-items: center; gap: 14px; font-size: 1.05rem; color: var(--text); transition: transform .2s, border-color .2s; } .hero-card:hover { text-decoration: none; transform: translateY(-3px); border-color: var(--a1); } .hero-ico { font-size: 1.8rem; } .hero-note { display: block; font-size: .82rem; color: var(--muted); } .hero-go { margin-left: auto; font-size: .82rem; font-weight: 700; color: var(--a1); white-space: nowrap; }
   .mini-media { padding: 0; overflow: hidden; color: var(--text); display: flex; flex-direction: column; } .mini-media img { width: 100%; aspect-ratio: 4/3; object-fit: cover; display: block; }
   .mini-media span:last-child { padding: 8px 12px; font-size: .88rem; font-weight: 600; } .mini-media .play { aspect-ratio: 4/3; display: grid; place-items: center; font-size: 2rem; background: var(--surface-2); }
 </style>

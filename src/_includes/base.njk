@@ -15,9 +15,9 @@
 <body>
   <header class="nav">
     <div class="wrap nav-in">
-      <a class="brand" href="/"><span class="logo">{{ site.name[0] }}</span>{{ site.name }}</a>
+      <a class="brand" href="/" aria-label="{{ site.name }}, home"><span class="logo">{{ site.name[0] }}</span><span class="brand-name">{{ site.name }}</span></a>
       <nav class="links" aria-label="Main">
-        {% for n in site.nav %}<a href="{{ n.url }}"{% if page.url == n.url %} aria-current="page"{% endif %}>{{ n.label }}</a>{% endfor %}
+        {% for n in site.nav %}<a class="nl nl{{ loop.index }}" style="--i: {{ loop.index0 }}" href="{{ n.url }}"{% if page.url == n.url %} aria-current="page"{% endif %}>{{ n.label }}</a>{% endfor %}
       </nav>
       <button class="theme-btn" type="button" aria-label="Switch light or dark theme">🌙</button>
     </div>

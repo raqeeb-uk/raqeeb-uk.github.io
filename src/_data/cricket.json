@@ -6,9 +6,11 @@
   "club": "Wycombe House CC",
   "ageGroup": "Under-15 and Under-14",
   "heroes": [
-    "Joe Root",
-    "Ben Stokes",
-    "Virat Kohli"
+    {
+      "name": "Virat Kohli",
+      "url": "https://www.cricinfo.com/cricketers/virat-kohli-253802",
+      "note": "India batting great"
+    }
   ],
   "nextSeason": "2027-04-17",
   "matches": [],
