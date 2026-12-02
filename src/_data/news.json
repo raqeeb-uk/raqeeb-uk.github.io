@@ -1,6 +1,12 @@
 {
-  "updated": "2026-12-01T23:57:18.089Z",
+  "updated": "2026-12-02T00:30:02.260Z",
   "cricket": [
+    {
+      "source": "ESPNcricinfo",
+      "title": "Lyon named in New South Wales squad after Test omission",
+      "link": "https://www.cricinfo.com/ci/content/story/1565313.html?ex_cid=OTC-RSS",
+      "date": "2026-12-02T00:23:00.000Z"
+    },
     {
       "source": "ESPNcricinfo",
       "title": "Young guns inspiring Brisbane Heat's unlikely WBBL resurgence",
@@ -138,15 +144,15 @@
       "title": "Australia players are one room together - Head",
       "link": "https://www.bbc.co.uk/sport/cricket/articles/ck9q818d85n5o",
       "date": "2026-12-01T08:42:09.000Z"
-    },
-    {
-      "source": "ESPNcricinfo",
-      "title": "Bangladesh opt to bat in ODI series opener against South Africa",
-      "link": "https://www.cricinfo.com/ci/content/story/1564887.html?ex_cid=OTC-RSS",
-      "date": "2026-12-01T08:01:46.000Z"
     }
   ],
   "football": [
+    {
+      "source": "BBC Sport",
+      "title": "Neymar 'never wanted to leave' PSG after Mbappe fallout",
+      "link": "https://www.bbc.co.uk/sport/football/articles/c8g46nvdd15go",
+      "date": "2026-12-02T00:07:32.000Z"
+    },
     {
       "source": "BBC Sport",
       "title": "From non-league to Premier League - Thomas-Asante relishes fairytale rise",
@@ -284,12 +290,6 @@
       "title": "Littler would pick Man Utd staying up over third world title",
       "link": "https://www.bbc.co.uk/sport/darts/articles/cwp9dk587v43o",
       "date": "2026-12-01T13:21:28.000Z"
-    },
-    {
-      "source": "BBC Sport",
-      "title": "Entire world needs VAR explanation - Maresca",
-      "link": "https://www.bbc.co.uk/sport/football/videos/c63eg0jq2x24o",
-      "date": "2026-12-01T11:39:46.000Z"
     }
   ]
 }
