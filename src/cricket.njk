@@ -51,7 +51,8 @@ permalink: /cricket/
   <li class="reveal perf"><span class="perf-big c1t">{{ i.score }}</span>
     <div><b>v {{ i.opponent }}</b> · {{ i.team }}{% if i.result %} <span class="chip {{ 'new' if 'Won' in i.result }}">{{ i.result }}</span>{% endif %}
       <div class="meta">{{ i.date | date }} · {{ i.competition }}{% if i.balls %} · {{ i.balls }} balls, {{ i.fours }} fours, {{ i.sixes }} sixes{% endif %}</div>
-      {% if i.note %}<div class="meta">{{ i.note }}</div>{% endif %}</div></li>
+      {% if i.note %}<div class="meta">{{ i.note }}</div>{% endif %}
+      {% if i.url %}<a class="pc-link" href="{{ i.url }}" target="_blank" rel="noopener">{{ 'Scorecard' if '/results/' in i.url else 'Results' }} on Play-Cricket ↗</a>{% endif %}</div></li>
   {% endfor %}
 </ul>
 
@@ -61,7 +62,8 @@ permalink: /cricket/
   <li class="reveal perf"><span class="perf-big c2t">{{ b.figures }}</span>
     <div><b>v {{ b.opponent }}</b> · {{ b.team }}{% if b.result %} <span class="chip {{ 'new' if 'Won' in b.result }}">{{ b.result }}</span>{% endif %}
       <div class="meta">{{ b.date | date }} · {{ b.competition }}{% if b.overs %} · {{ b.overs }} overs{% endif %}</div>
-      {% if b.note %}<div class="meta">{{ b.note }}</div>{% endif %}</div></li>
+      {% if b.note %}<div class="meta">{{ b.note }}</div>{% endif %}
+      {% if b.url %}<a class="pc-link" href="{{ b.url }}" target="_blank" rel="noopener">{{ 'Scorecard' if '/results/' in b.url else 'Results' }} on Play-Cricket ↗</a>{% endif %}</div></li>
   {% endfor %}
 </ul>
 
@@ -77,16 +79,16 @@ permalink: /cricket/
 </div>
 
 <h2>Best partnerships</h2>
-<div class="grid three">{% for p in stats.bestPartnerships %}<div class="card stat c3 reveal"><span class="big">{{ p.runs }}</span><span class="lbl">{{ p.wicket }} wicket</span><span class="sub">{{ p.team }} v {{ p.opponent }} · {{ p.date | date }}</span></div>{% endfor %}</div>
+<div class="grid three">{% for p in stats.bestPartnerships %}<div class="card stat c3 reveal"><span class="big">{{ p.runs }}</span><span class="lbl">{{ p.wicket }} wicket</span><span class="sub">{{ p.team }} v {{ p.opponent }} · {{ p.date | date }}</span>{% if p.url %}<a class="pc-link" href="{{ p.url }}" target="_blank" rel="noopener">{{ 'Scorecard' if '/results/' in p.url else 'Results' }} ↗</a>{% endif %}</div>{% endfor %}</div>
 
 <h2>2026 by team</h2>
 <div class="card table-wrap reveal">
   <table><thead><tr><th>Team</th><th>Batting</th><th>Bowling</th></tr></thead>
-  <tbody>{% for t in stats.byTeam2026 %}<tr><td><b>{{ t.team }}</b></td><td>{{ t.bat or '-' }}</td><td>{{ t.bowl or '-' }}</td></tr>{% endfor %}</tbody></table>
+  <tbody>{% for t in stats.byTeam2026 %}<tr><td>{% if stats.teamUrls[t.team] %}<a href="{{ stats.teamUrls[t.team] }}" target="_blank" rel="noopener"><b>{{ t.team }}</b> ↗</a>{% else %}<b>{{ t.team }}</b>{% endif %}</td><td>{{ t.bat or '-' }}</td><td>{{ t.bowl or '-' }}</td></tr>{% endfor %}</tbody></table>
 </div>
-<p class="muted" style="margin-top:10px">Teams I've played for: {% for t in stats.teams %}<span class="chip">{{ t }}</span>{% endfor %}</p>
+<p class="muted" style="margin-top:10px">Teams I've played for: {% for t in stats.teams %}{% if stats.teamUrls[t] %}<a class="chip pc-chip" href="{{ stats.teamUrls[t] }}" target="_blank" rel="noopener">{{ t }} ↗</a>{% else %}<span class="chip">{{ t }}</span>{% endif %}{% endfor %}</p>
 <div class="card pc-card reveal">
-  <div><b>My full stats on Play-Cricket</b><p class="muted">Every innings, bowling spell and scorecard, kept by the club. Figures on this page are from there, up to {{ stats.asOf | date }}.</p></div>
+  <div><b>My full stats on Play-Cricket</b><p class="muted">Every innings, bowling spell and scorecard, kept by the club. Figures on this page are from there, up to {{ stats.asOf | date }}. Play-Cricket asks you to sign in (free) to see player stats; scorecards and team pages above open without signing in.</p></div>
   <a class="btn primary" href="{{ stats.profileUrl }}" target="_blank" rel="noopener">View on Play-Cricket ↗</a>
 </div>
 <p class="muted src-note"><a href="{{ cricket.clubInfo.playCricket }}" target="_blank" rel="noopener">Wycombe House CC on Play-Cricket ↗</a></p>
@@ -106,5 +108,6 @@ document.querySelectorAll('.tab[data-season]').forEach((t, _, all) => t.addEvent
   .hbar { display: grid; grid-template-columns: 96px 1fr 2.2rem; gap: 10px; align-items: center; font-size: .88rem; padding: 4px 0; }
   .hbar b { text-align: right; } .hbar > span { color: var(--text-2); }
   .src-note { font-size: .85rem; }
+  .pc-link { display: inline-block; margin-top: 6px; font-size: .82rem; font-weight: 700; } .stat .pc-link { display: block; } a.pc-chip:hover { text-decoration: none; filter: brightness(1.1); }
   .pc-card { display: flex; gap: 16px; align-items: center; justify-content: space-between; flex-wrap: wrap; margin-top: 22px; } .pc-card p { margin: 4px 0 0; }
 </style>

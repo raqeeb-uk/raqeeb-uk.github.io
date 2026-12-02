@@ -157,7 +157,8 @@
       "opponent": "Richmond CC",
       "competition": "Middlesex Junior League, South U14 Div 2",
       "result": "Lost by 4 wickets",
-      "note": "Fifty off 28 balls, strike rate 178"
+      "note": "Fifty off 28 balls, strike rate 178",
+      "url": "https://wycombehouse.play-cricket.com/website/results/7340834"
     },
     {
       "date": "2026-05-29",
@@ -169,7 +170,8 @@
       "opponent": "Hounslow & Whitton CC",
       "competition": "Middlesex Junior League, South U15 Div 3",
       "result": "Won by 2 runs",
-      "note": "Retired not out on 50, team won by 2 runs"
+      "note": "Retired not out on 50, team won by 2 runs",
+      "url": "https://wycombehouse.play-cricket.com/website/results/7699837"
     },
     {
       "date": "2025-10-02",
@@ -177,7 +179,8 @@
       "team": "Junior Lions",
       "opponent": "Junior Tigers (club match)",
       "competition": "Friendly",
-      "result": ""
+      "result": "",
+      "url": "https://wycombehouse.play-cricket.com/Matches?tab=Result&selected_season_id=2025&team_id=314241&view_by=year&search_in="
     },
     {
       "date": "2025-09-25",
@@ -189,7 +192,8 @@
       "opponent": "Junior Tigers (club match)",
       "competition": "Friendly",
       "result": "Won by 2 runs",
-      "note": "Strike rate 183"
+      "note": "Strike rate 183",
+      "url": "https://wycombehouse.play-cricket.com/Matches?tab=Result&selected_season_id=2025&team_id=314241&view_by=year&search_in="
     },
     {
       "date": "2026-04-27",
@@ -201,7 +205,8 @@
       "opponent": "Teddington CC",
       "competition": "Middlesex U14 Cup, round 1",
       "result": "Lost by 63 runs",
-      "note": "Retired not out, top scorer"
+      "note": "Retired not out, top scorer",
+      "url": "https://wycombehouse.play-cricket.com/website/results/7366205"
     }
   ],
   "bestBowling": [
@@ -214,7 +219,8 @@
       "opponent": "Teddington CC",
       "competition": "Middlesex Junior League, South Summer U15B",
       "result": "Won by 13 runs",
-      "note": "4 wickets in 3 overs including a maiden: 2 bowled, 1 caught, 1 stumped"
+      "note": "4 wickets in 3 overs including a maiden: 2 bowled, 1 caught, 1 stumped",
+      "url": "https://wycombehouse.play-cricket.com/website/results/7731017"
     },
     {
       "date": "2026-08-26",
@@ -225,7 +231,8 @@
       "opponent": "Sunbury CC",
       "competition": "Middlesex Junior League, South Summer U15B",
       "result": "Lost by 1 run",
-      "note": "Two caught-and-bowleds"
+      "note": "Two caught-and-bowleds",
+      "url": "https://wycombehouse.play-cricket.com/website/results/7731013"
     },
     {
       "date": "2026-06-17",
@@ -234,7 +241,8 @@
       "team": "Lions",
       "opponent": "Tigers (club match)",
       "competition": "Friendly",
-      "result": ""
+      "result": "",
+      "url": "https://wycombehouse.play-cricket.com/website/results/7712836"
     },
     {
       "date": "2025-10-04",
@@ -242,7 +250,8 @@
       "team": "Junior Lions",
       "opponent": "Junior Tigers (club match)",
       "competition": "Friendly",
-      "result": ""
+      "result": "",
+      "url": "https://wycombehouse.play-cricket.com/Matches?tab=Result&selected_season_id=2025&team_id=314241&view_by=year&search_in="
     },
     {
       "date": "2026-07-02",
@@ -250,7 +259,8 @@
       "team": "Under 15 B",
       "opponent": "Hounslow & Whitton CC",
       "competition": "Middlesex Junior League",
-      "result": ""
+      "result": "",
+      "url": "https://wycombehouse.play-cricket.com/website/results/7524389"
     }
   ],
   "bestPartnerships": [
@@ -259,21 +269,24 @@
       "runs": "109",
       "wicket": "1st",
       "team": "Under 15",
-      "opponent": "Hampton Hill CC"
+      "opponent": "Hampton Hill CC",
+      "url": "https://wycombehouse.play-cricket.com/website/results/7730987"
     },
     {
       "date": "2025-05-07",
       "runs": "101*",
       "wicket": "2nd",
       "team": "Under 13 B",
-      "opponent": "Richmond CC"
+      "opponent": "Richmond CC",
+      "url": "https://wycombehouse.play-cricket.com/Matches?tab=Result&selected_season_id=2025&team_id=383803&view_by=year&search_in="
     },
     {
       "date": "2026-06-17",
       "runs": "80",
       "wicket": "3rd",
       "team": "Lions",
-      "opponent": "Tigers (club match)"
+      "opponent": "Tigers (club match)",
+      "url": "https://wycombehouse.play-cricket.com/website/results/7712836"
     }
   ],
   "teams": [
@@ -322,5 +335,19 @@
       "bowl": "2 wickets"
     }
   ],
-  "profileUrl": "https://wycombehouse.play-cricket.com/player_stats/batting/6642744?rule_type_id=179&sub_tab=batting_summary&tab=batting"
+  "profileUrl": "https://wycombehouse.play-cricket.com/player_stats/batting/6642744?rule_type_id=179&sub_tab=batting_summary&tab=batting",
+  "teamUrls": {
+    "Under 13": "https://wycombehouse.play-cricket.com/Teams/227512",
+    "Under 13 B": "https://wycombehouse.play-cricket.com/Teams/383803",
+    "Under 14": "https://wycombehouse.play-cricket.com/Teams/241912",
+    "Under 14 B": "https://wycombehouse.play-cricket.com/Teams/405732",
+    "Under 15": "https://wycombehouse.play-cricket.com/Teams/228054",
+    "Under 15 B": "https://wycombehouse.play-cricket.com/Teams/278301",
+    "Under 17": "https://wycombehouse.play-cricket.com/Teams/176109",
+    "Junior Lions": "https://wycombehouse.play-cricket.com/Teams/314241",
+    "Junior Tigers": "https://wycombehouse.play-cricket.com/Teams/314242",
+    "Lions": "https://wycombehouse.play-cricket.com/Teams/212720",
+    "4th XI": "https://wycombehouse.play-cricket.com/Teams/282028",
+    "5th XI": "https://wycombehouse.play-cricket.com/Teams/317575"
+  }
 }
