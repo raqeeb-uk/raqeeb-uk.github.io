@@ -114,3 +114,6 @@ th { color: var(--muted); font-size: .78rem; text-transform: uppercase; letter-s
 .pulse { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--ok); margin-right: 6px; animation: pl 2s infinite; vertical-align: 1px; }
 @keyframes pl { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--ok) 60%, transparent); } 70% { box-shadow: 0 0 0 8px transparent; } 100% { box-shadow: 0 0 0 0 transparent; } }
 @media (prefers-reduced-motion: reduce) { .pulse { animation: none; } }
+.stat .sub { display: block; font-size: .8rem; line-height: 1.4; color: var(--text-2); margin-top: 4px; }
+.stat .sub b { color: var(--text); font-weight: 600; }
+.h-note { font-size: .9rem; font-weight: 500; margin-left: 6px; }

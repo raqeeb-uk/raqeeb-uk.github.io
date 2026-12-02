@@ -1,7 +1,6 @@
 ---
 layout: base.njk
 ---
-{% set s = cricket.matches | season %}{% set hasExample = cricket.matches | selectattr('example') | length %}
 <section class="hero">
   <div>
     <span class="eyebrow">🏏 {{ cricket.ageGroup }} · {{ cricket.role }}</span>
@@ -20,14 +19,33 @@ layout: base.njk
   </div>
 </section>
 
+{% set s26 = stats.seasons['2026'] %}
 <section>
-  <h2>This season so far {% if hasExample %}<span class="draft">Example numbers</span>{% endif %}</h2>
+  <h2>2026 season <span class="muted h-note">all club games</span></h2>
   <div class="grid four">
-    <div class="card stat c1 reveal"><span class="big">{{ s.runs }}</span><span class="lbl">Runs</span></div>
-    <div class="card stat c2 reveal"><span class="big">{{ s.average }}</span><span class="lbl">Batting average</span></div>
-    <div class="card stat c3 reveal"><span class="big">{{ s.wickets }}</span><span class="lbl">Wickets</span></div>
-    <div class="card stat c4 reveal"><span class="big">{{ s.highest }}</span><span class="lbl">Highest score</span></div>
+    <div class="card stat c1 reveal"><span class="big">{{ s26.bat.runs }}</span><span class="lbl">Runs</span>
+      <span class="sub">{{ s26.bat.inns }} innings, average {{ s26.bat.avg }}</span><span class="sub">{{ s26.bat.fours }} fours, {{ s26.bat.sixes }} sixes · 2 fifties</span></div>
+    <div class="card stat c2 reveal"><span class="big">{{ s26.bowl.wickets }}</span><span class="lbl">Wickets</span>
+      <span class="sub">at {{ s26.bowl.avg }} each, economy {{ s26.bowl.econ }}</span><span class="sub">22 of them in league games</span></div>
+    <div class="card stat c3 reveal"><span class="big">{{ s26.bowl.best }}</span><span class="lbl">Best bowling</span>
+      <span class="sub">v <b>Teddington CC</b> · 2 Aug 2026</span><span class="sub">3 overs, 1 maiden · Under 15 B won by 13 runs</span></div>
+    <div class="card stat c4 reveal"><span class="big">{{ s26.bat.high }}</span><span class="lbl">Highest score, twice</span>
+      <span class="sub">off 28 balls v <b>Richmond CC</b> · 3 Jul 2026</span><span class="sub">v <b>Hounslow &amp; Whitton CC</b> · 29 May 2026, won by 2 runs</span></div>
   </div>
+  <p><a href="/cricket/">All my stats →</a></p>
+</section>
+
+{% if gallery.length or youtube.length %}
+<section>
+  <h2>Latest photos and videos</h2>
+  <div class="grid four">{% for g in gallery.slice(0, 4) %}<a class="card mini-media reveal" href="/gallery/">{% if g.kind == 'photo' %}<img src="{{ g.thumb }}" alt="{{ g.caption }}" loading="lazy">{% else %}<span class="play" aria-hidden="true">▶</span>{% endif %}<span>{{ g.caption }}</span></a>{% endfor %}</div>
+  <p><a href="/gallery/">All photos and videos →</a></p>
+</section>
+{% endif %}
+
+<section>
+  <h2>My club</h2>
+  {% include "club-card.njk" %}
 </section>
 
 <section>
@@ -54,4 +72,6 @@ layout: base.njk
   .countdown { font-size: 1.1rem; } .countdown b { font-size: 3rem; font-weight: 800; letter-spacing: -.03em; color: var(--a1); }
   .small { font-size: .82rem; margin: 0; }
   .hero-card { display: flex; align-items: center; gap: 12px; font-size: 1.05rem; } .hero-ico { font-size: 1.6rem; }
+  .mini-media { padding: 0; overflow: hidden; color: var(--text); display: flex; flex-direction: column; } .mini-media img { width: 100%; aspect-ratio: 4/3; object-fit: cover; display: block; }
+  .mini-media span:last-child { padding: 8px 12px; font-size: .88rem; font-weight: 600; } .mini-media .play { aspect-ratio: 4/3; display: grid; place-items: center; font-size: 2rem; background: var(--surface-2); }
 </style>

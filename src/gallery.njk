@@ -1,0 +1,76 @@
+---
+layout: base.njk
+title: Photos & videos
+permalink: /gallery/
+---
+{% set nPhotos = 0 %}{% set nClips = 0 %}{% for g in gallery %}{% if g.kind == 'photo' %}{% set nPhotos = nPhotos + 1 %}{% else %}{% set nClips = nClips + 1 %}{% endif %}{% endfor %}
+<section style="padding-top:40px">
+  <span class="eyebrow">📸 Gallery</span>
+  <h1>Photos and videos</h1>
+  <p class="lede">Matches, nets, trophies and highlights.</p>
+</section>
+
+{% if not gallery.length and not youtube.length %}
+<div class="card empty reveal"><span aria-hidden="true">🏏📸</span><h3>Photos and videos coming soon</h3><p class="muted">The first match pictures and highlight clips will appear here.</p></div>
+{% else %}
+<div class="filters">
+  <button class="tab" type="button" data-kind="all" aria-pressed="true">All {{ gallery.length + youtube.length }}</button>
+  <button class="tab" type="button" data-kind="photo" aria-pressed="false">📸 Photos {{ nPhotos }}</button>
+  <button class="tab" type="button" data-kind="video" aria-pressed="false">🎬 Videos {{ nClips + youtube.length }}</button>
+</div>
+<div class="media-grid" id="media">
+  {% for y in youtube %}{% set id = y.url | ytId %}{% if id %}
+  <figure class="card m-item reveal" data-kind="video">
+    <div class="yt"><iframe src="https://www.youtube-nocookie.com/embed/{{ id }}?rel=0" title="{{ y.title }}" loading="lazy" allow="accelerometer; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>
+    <figcaption><b>{{ y.title }}</b>{% if y.date %}<span class="muted"> · {{ y.date | date }}</span>{% endif %}</figcaption>
+  </figure>{% endif %}{% endfor %}
+  {% for g in gallery %}
+  <figure class="card m-item reveal" data-kind="{{ g.kind }}">
+    {% if g.kind == 'photo' %}
+    <button class="ph" type="button" data-full="{{ g.full }}" data-cap="{{ g.caption }}" aria-label="Open photo: {{ g.caption }}">
+      <picture><source srcset="{{ g.thumb }}" type="image/webp"><img src="{{ g.fallback }}" alt="{{ g.caption }}" width="{{ g.w }}" height="{{ g.h }}" loading="lazy" decoding="async"></picture>
+    </button>
+    {% else %}
+    <video src="{{ g.src }}" controls playsinline preload="metadata"></video>
+    {% endif %}
+    <figcaption><b>{{ g.caption or 'Untitled' }}</b>{% if g.date %}<span class="muted"> · {{ g.date | date }}</span>{% endif %}</figcaption>
+  </figure>
+  {% endfor %}
+</div>
+<dialog class="lightbox" id="lb" aria-label="Photo">
+  <button class="lb-x" type="button" aria-label="Close">×</button>
+  <button class="lb-nav prev" type="button" aria-label="Previous photo">‹</button>
+  <img alt=""><p class="lb-cap"></p>
+  <button class="lb-nav next" type="button" aria-label="Next photo">›</button>
+</dialog>
+<script>
+(() => {
+  const tabs = document.querySelectorAll('.tab'), items = [...document.querySelectorAll('.m-item')];
+  tabs.forEach((t) => t.addEventListener('click', () => { tabs.forEach((x) => x.setAttribute('aria-pressed', String(x === t))); items.forEach((i) => { i.hidden = t.dataset.kind !== 'all' && i.dataset.kind !== t.dataset.kind; i.classList.add('in'); }); }));
+  const lb = document.getElementById('lb'); if (!lb?.showModal) return;
+  const img = lb.querySelector('img'), cap = lb.querySelector('.lb-cap'), photos = [...document.querySelectorAll('.ph')];
+  let at = 0;
+  const show = (i) => { at = (i + photos.length) % photos.length; img.src = photos[at].dataset.full; img.alt = cap.textContent = photos[at].dataset.cap; };
+  photos.forEach((p, i) => p.addEventListener('click', () => { show(i); lb.showModal(); }));
+  lb.querySelector('.prev').onclick = () => show(at - 1); lb.querySelector('.next').onclick = () => show(at + 1);
+  lb.querySelector('.lb-x').onclick = () => lb.close();
+  lb.addEventListener('click', (e) => { if (e.target === lb) lb.close(); });
+  lb.addEventListener('keydown', (e) => { if (e.key === 'ArrowLeft') show(at - 1); if (e.key === 'ArrowRight') show(at + 1); });
+})();
+</script>
+{% endif %}
+<style>
+  .empty { text-align: center; padding: 48px 20px; } .empty > span { font-size: 2.6rem; display: block; margin-bottom: 8px; }
+  .media-grid { columns: 3 280px; column-gap: 16px; }
+  .m-item { break-inside: avoid; margin: 0 0 16px; padding: 0; overflow: hidden; }
+  .m-item figcaption { padding: 10px 14px; font-size: .92rem; }
+  .ph { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; }
+  .ph img, .m-item video { display: block; width: 100%; height: auto; }
+  .yt { position: relative; aspect-ratio: 16/9; } .yt iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+  .lightbox { max-width: min(94vw, 1300px); max-height: 94vh; padding: 0; border: 0; border-radius: 16px; background: #000; color: #fff; overflow: visible; }
+  .lightbox::backdrop { background: rgba(0, 0, 0, .85); }
+  .lightbox img { display: block; max-width: 100%; max-height: 84vh; margin: auto; border-radius: 16px 16px 0 0; }
+  .lb-cap { margin: 0; padding: 10px 16px; text-align: center; }
+  .lb-x, .lb-nav { position: absolute; border: 0; background: rgba(0,0,0,.55); color: #fff; width: 44px; height: 44px; border-radius: 50%; font-size: 1.6rem; cursor: pointer; }
+  .lb-x { top: 10px; right: 10px; } .lb-nav { top: 45%; } .prev { left: 10px; } .next { right: 10px; }
+</style>

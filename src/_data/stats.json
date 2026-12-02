@@ -1,0 +1,50 @@
+{
+  "_readme": "Raqeeb's Play-Cricket figures (Wycombe House CC), copied from his Play-Cricket player pages on 2 Dec 2026. Play-Cricket blocks automatic downloads, so refresh by pasting the pages to Claude again. Teammates' and opponents' names are deliberately left out (other children).",
+  "asOf": "2026-12-02",
+  "source": "Play-Cricket · Wycombe House CC",
+  "seasons": {
+    "2026": {
+      "bat": { "games": 34, "inns": 24, "notOuts": 7, "runs": 336, "high": "50*", "avg": "19.76", "fifties": 2, "fours": 39, "sixes": 7, "ducks": 3 },
+      "bowl": { "overs": "88.2", "maidens": 3, "runs": 536, "wickets": 29, "best": "4/11", "econ": "6.07", "sr": "18.28", "avg": "18.48" }
+    },
+    "2025": {
+      "bat": { "games": 26, "inns": 24, "notOuts": 8, "runs": 318, "high": "43*", "avg": "19.88", "fifties": 0, "fours": 39, "sixes": 8, "ducks": 3 },
+      "bowl": { "overs": "30", "maidens": 0, "runs": 250, "wickets": 8, "best": "2/13", "econ": "8.33", "sr": "22.50", "avg": "31.25" }
+    },
+    "Career": {
+      "bat": { "games": 60, "inns": 48, "notOuts": 15, "runs": 654, "high": "50*", "avg": "19.82", "fifties": 2, "fours": 78, "sixes": 15, "ducks": 6 },
+      "bowl": { "overs": "118.2", "maidens": 3, "runs": 786, "wickets": 37, "best": "4/11", "econ": "6.64", "sr": "19.19", "avg": "21.24" }
+    }
+  },
+  "runRanges": [["0-9", 25], ["10-19", 9], ["20-29", 9], ["30-39", 2], ["40-49", 1], ["50+", 2]],
+  "howOut": [["Bowled", 13], ["Caught", 10], ["LBW", 6], ["Run out", 4], ["Not out", 10], ["Retired / other", 5]],
+  "wicketTypes": [["Bowled", 17], ["Caught", 15], ["Stumped", 4], ["LBW", 1]],
+  "bestInnings": [
+    { "date": "2026-07-03", "score": "50*", "balls": 28, "fours": 6, "sixes": 4, "team": "Under 14 B", "opponent": "Richmond CC", "competition": "Middlesex Junior League, South U14 Div 2", "result": "Lost by 4 wickets", "note": "Fifty off 28 balls, strike rate 178" },
+    { "date": "2026-05-29", "score": "50*", "balls": 44, "fours": 8, "sixes": 1, "team": "Under 15 B", "opponent": "Hounslow & Whitton CC", "competition": "Middlesex Junior League, South U15 Div 3", "result": "Won by 2 runs", "note": "Retired not out on 50, team won by 2 runs" },
+    { "date": "2025-10-02", "score": "43*", "team": "Junior Lions", "opponent": "Junior Tigers (club match)", "competition": "Friendly", "result": "" },
+    { "date": "2025-09-25", "score": "33*", "balls": 18, "fours": 2, "sixes": 3, "team": "Junior Lions", "opponent": "Junior Tigers (club match)", "competition": "Friendly", "result": "Won by 2 runs", "note": "Strike rate 183" },
+    { "date": "2026-04-27", "score": "32*", "balls": 24, "fours": 5, "sixes": 0, "team": "Under 14 B", "opponent": "Teddington CC", "competition": "Middlesex U14 Cup, round 1", "result": "Lost by 63 runs", "note": "Retired not out, top scorer" }
+  ],
+  "bestBowling": [
+    { "date": "2026-08-02", "figures": "4/11", "overs": "3", "maidens": 1, "team": "Under 15 B", "opponent": "Teddington CC", "competition": "Middlesex Junior League, South Summer U15B", "result": "Won by 13 runs", "note": "4 wickets in 3 overs including a maiden: 2 bowled, 1 caught, 1 stumped" },
+    { "date": "2026-08-26", "figures": "4/19", "overs": "3", "maidens": 0, "team": "Under 15 B", "opponent": "Sunbury CC", "competition": "Middlesex Junior League, South Summer U15B", "result": "Lost by 1 run", "note": "Two caught-and-bowleds" },
+    { "date": "2026-06-17", "figures": "2/6", "overs": "2", "team": "Lions", "opponent": "Tigers (club match)", "competition": "Friendly", "result": "" },
+    { "date": "2025-10-04", "figures": "2/13", "team": "Junior Lions", "opponent": "Junior Tigers (club match)", "competition": "Friendly", "result": "" },
+    { "date": "2026-07-02", "figures": "2/20", "team": "Under 15 B", "opponent": "Hounslow & Whitton CC", "competition": "Middlesex Junior League", "result": "" }
+  ],
+  "bestPartnerships": [
+    { "date": "2026-08-17", "runs": "109", "wicket": "1st", "team": "Under 15", "opponent": "Hampton Hill CC" },
+    { "date": "2025-05-07", "runs": "101*", "wicket": "2nd", "team": "Under 13 B", "opponent": "Richmond CC" },
+    { "date": "2026-06-17", "runs": "80", "wicket": "3rd", "team": "Lions", "opponent": "Tigers (club match)" }
+  ],
+  "teams": ["Under 13", "Under 13 B", "Under 14", "Under 14 B", "Under 15", "Under 15 B", "Under 17", "Junior Lions", "Junior Tigers", "Lions", "4th XI", "5th XI"],
+  "byTeam2026": [
+    { "team": "Under 15 B", "bat": "70 runs at 35.00, a fifty", "bowl": "12 wickets at 7.17, economy 5.06" },
+    { "team": "Under 14 B", "bat": "103 runs, out only once (avg 103), a fifty", "bowl": "3 wickets" },
+    { "team": "Under 14", "bat": "30 runs", "bowl": "4 wickets at 16.75" },
+    { "team": "5th XI (adult)", "bat": "58 runs", "bowl": "4 wickets" },
+    { "team": "4th XI (adult)", "bat": "35 runs", "bowl": "" },
+    { "team": "Under 17", "bat": "", "bowl": "2 wickets" }
+  ]
+}

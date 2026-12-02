@@ -1,5 +1,8 @@
 export default function (cfg) {
   cfg.addPassthroughCopy('src/assets');
+  // video clips are served as they are; photos are resized by src/_data/gallery.js instead
+  cfg.addPassthroughCopy({ 'src/media/*.{mp4,mov,webm,m4v,MP4,MOV,WEBM,M4V}': 'media' });
+  cfg.addFilter('ytId', (u = '') => String(u).match(/(?:youtu\.be\/|v=|shorts\/|embed\/)([\w-]{11})/)?.[1] ?? '');
   cfg.addGlobalData('built', () => new Date().toISOString());
   const london = (iso, opts) => new Date(iso).toLocaleString('en-GB', { timeZone: 'Europe/London', ...opts });
   cfg.addFilter('when', (iso) => iso ? london(iso, { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' }) + ' UK' : 'not yet');

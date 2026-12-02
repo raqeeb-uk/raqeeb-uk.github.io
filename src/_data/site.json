@@ -8,9 +8,25 @@
   "accent3": "#facc15",
   "searchable": false,
   "nav": [
-    { "label": "Home", "url": "/" },
-    { "label": "My cricket", "url": "/cricket/" },
-    { "label": "Road to pro", "url": "/road-to-pro/" },
-    { "label": "News", "url": "/news/" }
+    {
+      "label": "Home",
+      "url": "/"
+    },
+    {
+      "label": "My cricket",
+      "url": "/cricket/"
+    },
+    {
+      "label": "Photos & videos",
+      "url": "/gallery/"
+    },
+    {
+      "label": "Road to pro",
+      "url": "/road-to-pro/"
+    },
+    {
+      "label": "News",
+      "url": "/news/"
+    }
   ]
 }

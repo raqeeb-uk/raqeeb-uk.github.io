@@ -1,28 +1,75 @@
 {
-  "_readme": "Raqeeb's cricket. Add one entry to matches after each game: season totals, averages and bests are worked out automatically. runs/notOut for batting, wickets/conceded/overs for bowling, catches. Leave a field out if he didn't bat or bowl. 'example' rows show a DRAFT badge: delete them once real games are in.",
+  "_readme": "Raqeeb's cricket. Season figures now come from stats.json (Play-Cricket). matches is unused.",
   "role": "All-rounder",
   "batting": "Right-handed batter",
   "bowling": "Right-arm medium pace",
-  "club": "",
-  "ageGroup": "Under-15",
-  "heroes": ["Joe Root", "Ben Stokes", "Virat Kohli"],
-  "nextSeason": "2027-04-17",
-  "matches": [
-    { "date": "2026-08-23", "opponent": "Example CC", "format": "T20", "runs": 42, "balls": 35, "notOut": false, "overs": 4, "wickets": 2, "conceded": 21, "catches": 1, "result": "Won", "example": true },
-    { "date": "2026-08-16", "opponent": "Example Town", "format": "40 overs", "runs": 17, "balls": 22, "notOut": true, "overs": 6, "wickets": 1, "conceded": 30, "catches": 0, "result": "Lost", "example": true },
-    { "date": "2026-08-09", "opponent": "Example Park", "format": "T20", "runs": 55, "balls": 41, "notOut": false, "overs": 3, "wickets": 0, "conceded": 19, "catches": 2, "result": "Won", "example": true }
+  "club": "Wycombe House CC",
+  "ageGroup": "Under-15 and Under-14",
+  "heroes": [
+    "Joe Root",
+    "Ben Stokes",
+    "Virat Kohli"
   ],
+  "nextSeason": "2027-04-17",
+  "matches": [],
   "goals": [
-    { "text": "Score a fifty in a league match", "done": false },
-    { "text": "Take a 3-wicket haul", "done": false },
-    { "text": "Get picked for a county age-group squad", "done": false },
-    { "text": "Bowl 20 consecutive balls on a good length in nets", "done": false },
-    { "text": "Improve 20m sprint time", "done": false }
+    {
+      "text": "Score a fifty in a league match",
+      "done": false
+    },
+    {
+      "text": "Take a 3-wicket haul",
+      "done": false
+    },
+    {
+      "text": "Get picked for a county age-group squad",
+      "done": false
+    },
+    {
+      "text": "Bowl 20 consecutive balls on a good length in nets",
+      "done": false
+    },
+    {
+      "text": "Improve 20m sprint time",
+      "done": false
+    }
   ],
   "training": [
-    { "day": "Monday", "what": "Nets: batting against pace", "example": true },
-    { "day": "Wednesday", "what": "Bowling: line and length, 6 overs", "example": true },
-    { "day": "Friday", "what": "Fielding: catching and throwing", "example": true },
-    { "day": "Weekend", "what": "Match day, or fitness and football", "example": true }
-  ]
+    {
+      "day": "Monday",
+      "what": "Nets: batting against pace",
+      "example": true
+    },
+    {
+      "day": "Wednesday",
+      "what": "Bowling: line and length, 6 overs",
+      "example": true
+    },
+    {
+      "day": "Friday",
+      "what": "Fielding: catching and throwing",
+      "example": true
+    },
+    {
+      "day": "Weekend",
+      "what": "Match day, or fitness and football",
+      "example": true
+    }
+  ],
+  "clubInfo": {
+    "name": "Wycombe House Cricket Club",
+    "area": "Osterley, West London",
+    "founded": 1888,
+    "logo": "/assets/club-logo.png",
+    "website": "https://wycombehouse.club/",
+    "playCricket": "https://wycombehouse.play-cricket.com/home",
+    "fixtures": "https://wycombehouse.play-cricket.com/Matches",
+    "facts": [
+      "Founded in 1888 by members of the Hammersmith YMCA",
+      "At its Osterley ground since 1939",
+      "Clubmark accredited by Sport England",
+      "Teams and coaching from Colts to Seniors",
+      "Former members have gone on to play for England, Middlesex, Kent, Essex, Somerset and Worcestershire"
+    ]
+  }
 }

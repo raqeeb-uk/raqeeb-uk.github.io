@@ -1,0 +1,18 @@
+{% set c = cricket.clubInfo %}
+<div class="card club-card reveal">
+  <img class="club-logo" src="{{ c.logo }}" alt="{{ c.name }} badge" width="96" height="96" loading="lazy">
+  <div>
+    <span class="eyebrow">My club</span>
+    <h3><a href="{{ c.website }}" target="_blank" rel="noopener">{{ c.name }}</a></h3>
+    <p class="muted club-meta">{{ c.area }} · founded {{ c.founded }}{% if cricket.ageGroup %} · I play {{ cricket.ageGroup }}{% endif %}</p>
+    <ul class="club-facts">{% for f in c.facts %}<li>{{ f }}</li>{% endfor %}</ul>
+    <div class="actions"><a class="btn" href="{{ c.fixtures }}" target="_blank" rel="noopener">Fixtures and results ↗</a><a class="btn" href="{{ c.website }}" target="_blank" rel="noopener">Club website ↗</a></div>
+  </div>
+</div>
+<style>
+  .club-card { display: grid; grid-template-columns: 110px 1fr; gap: 20px; align-items: start; }
+  .club-logo { width: 110px; height: 110px; object-fit: contain; background: #fff; border-radius: 18px; padding: 10px; }
+  .club-card h3 { margin: 8px 0 2px; font-size: 1.3rem; } .club-card h3 a { color: var(--text); }
+  .club-meta { margin: 0 0 8px; } .club-facts { margin: 0; padding-left: 18px; color: var(--text-2); font-size: .93rem; } .club-facts li { margin: 2px 0; }
+  @media (max-width: 560px) { .club-card { grid-template-columns: 1fr; } .club-logo { width: 84px; height: 84px; } }
+</style>
