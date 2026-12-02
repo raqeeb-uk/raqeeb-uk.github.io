@@ -85,7 +85,11 @@ permalink: /cricket/
   <tbody>{% for t in stats.byTeam2026 %}<tr><td><b>{{ t.team }}</b></td><td>{{ t.bat or '-' }}</td><td>{{ t.bowl or '-' }}</td></tr>{% endfor %}</tbody></table>
 </div>
 <p class="muted" style="margin-top:10px">Teams I've played for: {% for t in stats.teams %}<span class="chip">{{ t }}</span>{% endfor %}</p>
-<p class="muted src-note">Figures from {{ stats.source }}, up to {{ stats.asOf | date }}. <a href="{{ cricket.clubInfo.playCricket }}" target="_blank" rel="noopener">Club on Play-Cricket ↗</a></p>
+<div class="card pc-card reveal">
+  <div><b>My full stats on Play-Cricket</b><p class="muted">Every innings, bowling spell and scorecard, kept by the club. Figures on this page are from there, up to {{ stats.asOf | date }}.</p></div>
+  <a class="btn primary" href="{{ stats.profileUrl }}" target="_blank" rel="noopener">View on Play-Cricket ↗</a>
+</div>
+<p class="muted src-note"><a href="{{ cricket.clubInfo.playCricket }}" target="_blank" rel="noopener">Wycombe House CC on Play-Cricket ↗</a></p>
 
 <script>
 document.querySelectorAll('.tab[data-season]').forEach((t, _, all) => t.addEventListener('click', () => {
@@ -102,4 +106,5 @@ document.querySelectorAll('.tab[data-season]').forEach((t, _, all) => t.addEvent
   .hbar { display: grid; grid-template-columns: 96px 1fr 2.2rem; gap: 10px; align-items: center; font-size: .88rem; padding: 4px 0; }
   .hbar b { text-align: right; } .hbar > span { color: var(--text-2); }
   .src-note { font-size: .85rem; }
+  .pc-card { display: flex; gap: 16px; align-items: center; justify-content: space-between; flex-wrap: wrap; margin-top: 22px; } .pc-card p { margin: 4px 0 0; }
 </style>
