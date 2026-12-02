@@ -11,12 +11,13 @@ layout: base.njk
       <a class="btn" href="/road-to-pro/">Road to pro</a>
     </div>
   </div>
-  <div class="card reveal ball-card">
-    <div class="ball" aria-hidden="true"><span></span></div>
-    <p class="muted" style="margin:14px 0 4px">Next season starts in</p>
-    <span class="countdown"><b>{{ cricket.nextSeason | daysTo }}</b> days</span>
-    <p class="muted small">{{ cricket.nextSeason | date }} (approximate)</p>
-  </div>
+  <figure class="hero-clip reveal">
+    <a href="/gallery/" aria-label="Indoor nets batting, 28 Nov 2026. More videos and photos">
+      <video src="/media/2026-11-28%20Indoor%20nets%20batting%201.mp4" autoplay muted loop playsinline preload="metadata"></video>
+    </a>
+    <figcaption><span class="pulse"></span>Indoor nets · 28 Nov 2026 · <a href="/gallery/">More videos and photos →</a></figcaption>
+    <script>if (matchMedia('(prefers-reduced-motion: reduce)').matches) { const v = document.querySelector('.hero-clip video'); v.removeAttribute('autoplay'); v.pause(); v.controls = true; }</script>
+  </figure>
 </section>
 
 {% set s26 = stats.seasons['2026'] %}
@@ -33,6 +34,17 @@ layout: base.njk
       <span class="sub">off 28 balls v <b>Richmond CC</b> · 3 Jul 2026</span><span class="sub">v <b>Hounslow &amp; Whitton CC</b> · 29 May 2026, won by 2 runs</span></div>
   </div>
   <p><a href="/cricket/">All my stats →</a></p>
+</section>
+
+<section>
+  <div class="card reveal ball-card">
+    <div class="ball" aria-hidden="true"><span></span></div>
+    <div>
+      <p class="muted" style="margin:0">Next season starts in</p>
+      <span class="countdown"><b>{{ cricket.nextSeason | daysTo }}</b> days</span>
+      <p class="muted small">{{ cricket.nextSeason | date }} (approximate) · nets and winter training until then</p>
+    </div>
+  </div>
 </section>
 
 {% if gallery.length or youtube.length %}
@@ -63,8 +75,16 @@ layout: base.njk
 </section>
 
 <style>
-  .ball-card { text-align: center; }
-  .ball { width: 120px; height: 120px; margin: 6px auto 0; border-radius: 50%; position: relative; background: radial-gradient(circle at 35% 30%, #ff6b6b, #b91c1c 60%, #7f1d1d);
+  .hero-clip { margin: 0; justify-self: end; width: min(100%, 440px); }
+  .hero-clip > a { display: block; border-radius: 22px; overflow: hidden; transition: transform .25s;
+    box-shadow: 0 18px 44px rgba(0,0,0,.45), 0 0 0 3px color-mix(in srgb, var(--a1) 55%, transparent), 0 0 40px color-mix(in srgb, var(--a2) 25%, transparent); }
+  .hero-clip > a:hover { transform: translateY(-3px) scale(1.01); }
+  .hero-clip video { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; background: #000; }
+  .hero-clip figcaption { margin-top: 12px; font-size: .9rem; color: var(--text-2); text-align: center; } .hero-clip figcaption a { font-weight: 700; }
+  @media (max-width: 820px) { .hero-clip { justify-self: stretch; width: 100%; } }
+  .ball-card { display: flex; align-items: center; gap: 24px; padding: 22px 26px; margin-top: 8px; }
+  .hero.solo { grid-template-columns: 1fr; } .hero.solo .lede { max-width: 70ch; }
+  .ball { flex: none; width: 96px; height: 96px; margin: 0; border-radius: 50%; position: relative; background: radial-gradient(circle at 35% 30%, #ff6b6b, #b91c1c 60%, #7f1d1d);
     box-shadow: inset -10px -14px 24px rgba(0,0,0,.35), 0 12px 30px rgba(185, 28, 28, .35); animation: spin 6s linear infinite; }
   .ball span { position: absolute; inset: 0; border-radius: 50%; border-left: 3px dashed rgba(255,255,255,.75); border-right: 3px dashed rgba(255,255,255,.75); transform: scaleX(.35); }
   @keyframes spin { to { transform: rotate(360deg); } }
