@@ -98,14 +98,6 @@ layout: base.njk
   </div>
 </section>
 
-{% if gallery.length or youtube.length %}
-<section>
-  <h2>Latest photos and videos</h2>
-  <div class="grid four">{% for g in gallery.slice(0, 4) %}<a class="card mini-media reveal" href="/gallery/">{% if g.kind == 'photo' %}<img src="{{ g.thumb }}" alt="{{ g.caption }}" loading="lazy">{% elif g.poster %}<span class="vthumb"><img src="{{ g.poster }}" alt="{{ g.caption }}" loading="lazy"><span class="play-dot" aria-hidden="true">▶</span></span>{% else %}<span class="play" aria-hidden="true">▶</span>{% endif %}<span>{{ g.caption }}</span></a>{% endfor %}</div>
-  <p><a href="/gallery/">All photos and videos →</a></p>
-</section>
-{% endif %}
-
 <section>
   <h2>My club</h2>
   {% include "club-card.njk" %}
