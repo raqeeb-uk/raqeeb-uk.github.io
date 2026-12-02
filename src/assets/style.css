@@ -192,3 +192,11 @@ th { color: var(--muted); font-size: .78rem; text-transform: uppercase; letter-s
   border-radius: 999px; font: inherit; font-weight: 800; font-size: .85rem; white-space: nowrap; }
 .theme-btn .tb-ico { font-size: 1rem; line-height: 1; }
 @media (max-width: 640px) { .theme-btn { width: 36px; padding: 0; } .theme-btn .tb-word { display: none; } }
+/* Theme button filled with colour (it was an outline), with the same lift + glow as the other buttons */
+.theme-btn { border: 0; color: #fff; text-shadow: 0 1px 1px rgb(0 0 0 / .2); background: linear-gradient(135deg, #f59e0b, #f97316);
+  box-shadow: 0 4px 12px rgb(0 0 0 / .18); transition: transform .18s ease, filter .18s ease, box-shadow .18s ease; }
+.theme-btn:hover { transform: translateY(-2px) scale(1.04); filter: saturate(1.15) brightness(1.06); box-shadow: 0 8px 20px color-mix(in srgb, #f97316 40%, transparent); }
+:root[data-theme="light"] .theme-btn, :root:not([data-theme="dark"]) .theme-btn { background: linear-gradient(135deg, #6366f1, #1e1b4b); }
+:root[data-theme="dark"] .theme-btn { background: linear-gradient(135deg, #f59e0b, #f97316); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .theme-btn { background: linear-gradient(135deg, #f59e0b, #f97316); } }
+@media (prefers-reduced-motion: reduce) { .theme-btn { transition: none; } }
