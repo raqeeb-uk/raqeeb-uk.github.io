@@ -7,6 +7,16 @@
   <meta name="description" content="{{ description or site.tagline }}">
   {% if not site.searchable %}<meta name="robots" content="noindex, nofollow">{% endif %}
   <meta name="theme-color" content="{{ site.accent1 }}">
+  {% set pageTitle = (title + ' · ' + site.name) if title else (site.name + ' · ' + site.footer) %}
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="{{ site.name }}">
+  <meta property="og:title" content="{{ pageTitle }}">
+  <meta property="og:description" content="{{ description or site.tagline }}">
+  <meta property="og:url" content="{{ site.url }}{{ page.url }}">
+  {% if site.ogImage %}<meta property="og:image" content="{{ site.url }}{{ site.ogImage }}">
+  <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="{{ site.name }}: {{ site.footer }}">
+  <meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="{{ site.url }}{{ site.ogImage }}">{% endif %}
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>{{ site.icon }}</text></svg>">
   <link rel="stylesheet" href="/assets/style.css">
   <style>:root { --a1: {{ site.accent1 }}; --a2: {{ site.accent2 }}; --a3: {{ site.accent3 }}; }</style>

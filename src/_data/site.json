@@ -28,5 +28,7 @@
       "label": "News",
       "url": "/news/"
     }
-  ]
+  ],
+  "url": "https://raqeeb-uk.github.io",
+  "ogImage": "/assets/og.jpg"
 }
