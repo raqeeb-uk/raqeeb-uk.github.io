@@ -1,17 +1,107 @@
 {
-  "updated": "2026-12-10T08:04:38.773Z",
+  "updated": "2026-12-11T07:57:05.965Z",
   "cricket": [
+    {
+      "source": "ESPNcricinfo",
+      "title": "Cummins' catch and Rocchiccioli's wickets turn the game Australia's way",
+      "link": "https://www.cricinfo.com/ci/content/story/1566519.html?ex_cid=OTC-RSS",
+      "date": "2026-12-11T07:21:36.000Z"
+    },
+    {
+      "source": "ESPNcricinfo",
+      "title": "Pakistan level series after Shamas' 53 and three-wicket final over",
+      "link": "https://www.cricinfo.com/ci/content/story/1566515.html?ex_cid=OTC-RSS",
+      "date": "2026-12-11T05:04:36.000Z"
+    },
+    {
+      "source": "ESPNcricinfo",
+      "title": "Paine: Sandpaper saga has 'harmed the game' in Australia",
+      "link": "https://www.cricinfo.com/ci/content/story/1566521.html?ex_cid=OTC-RSS",
+      "date": "2026-12-11T04:50:51.000Z"
+    },
+    {
+      "source": "ESPNcricinfo",
+      "title": "Hermann, Brevis gun down Bangladesh after Tanzid hundred",
+      "link": "https://www.cricinfo.com/ci/content/story/1566502.html?ex_cid=OTC-RSS",
+      "date": "2026-12-10T20:04:38.000Z"
+    },
+    {
+      "source": "ESPNcricinfo",
+      "title": "Gay finger injury mars England progress in Durban warm-up",
+      "link": "https://www.cricinfo.com/ci/content/story/1566487.html?ex_cid=OTC-RSS",
+      "date": "2026-12-10T19:52:27.000Z"
+    },
+    {
+      "source": "BBC Sport",
+      "title": "England told to stay vigilant after armed robbery near hotel",
+      "link": "https://www.bbc.co.uk/sport/cricket/articles/c94gnykyzj2xo",
+      "date": "2026-12-10T19:02:36.000Z"
+    },
+    {
+      "source": "ESPNcricinfo",
+      "title": "Simon Harmer: Fleming will make England a harder team to beat",
+      "link": "https://www.cricinfo.com/ci/content/story/1566431.html?ex_cid=OTC-RSS",
+      "date": "2026-12-10T18:44:59.000Z"
+    },
+    {
+      "source": "ESPNcricinfo",
+      "title": "Ashes antagonist to Renegade: Bairstow ready for maiden BBL stint",
+      "link": "https://www.cricinfo.com/ci/content/story/1566436.html?ex_cid=OTC-RSS",
+      "date": "2026-12-10T17:49:34.000Z"
+    },
+    {
+      "source": "ESPNcricinfo",
+      "title": "South Africa opt to field, hand van Vuuren his debut",
+      "link": "https://www.cricinfo.com/ci/content/story/1566484.html?ex_cid=OTC-RSS",
+      "date": "2026-12-10T17:29:14.000Z"
+    },
+    {
+      "source": "ESPNcricinfo",
+      "title": "Harmanpreet hundred carries India into the lead",
+      "link": "https://www.cricinfo.com/ci/content/story/1566483.html?ex_cid=OTC-RSS",
+      "date": "2026-12-10T16:14:48.000Z"
+    },
+    {
+      "source": "BBC Sport",
+      "title": "Skipper Bell-Drummond signs new Kent contract",
+      "link": "https://www.bbc.co.uk/sport/cricket/articles/c39w9211px2xo",
+      "date": "2026-12-10T14:54:27.000Z"
+    },
+    {
+      "source": "ESPNcricinfo",
+      "title": "Nicholls and Conway lead New Zealand's fight, Rocchiccioli claims first Test wicket",
+      "link": "https://www.cricinfo.com/ci/content/story/1566309.html?ex_cid=OTC-RSS",
+      "date": "2026-12-10T13:38:41.000Z"
+    },
+    {
+      "source": "ESPNcricinfo",
+      "title": "Adam Hollioake returns to Surrey as head coach",
+      "link": "https://www.cricinfo.com/ci/content/story/1566387.html?ex_cid=OTC-RSS",
+      "date": "2026-12-10T11:38:35.000Z"
+    },
     {
       "source": "ESPNcricinfo",
       "title": "Henry suffers disc injury but hopeful of bowling again in Perth Test",
       "link": "https://www.cricinfo.com/ci/content/story/1566355.html?ex_cid=OTC-RSS",
-      "date": "2026-12-10T07:54:49.000Z"
+      "date": "2026-12-10T11:30:28.000Z"
+    },
+    {
+      "source": "BBC Sport",
+      "title": "Boos turn to cheers for Cummins before NZ dig in",
+      "link": "https://www.bbc.co.uk/sport/cricket/articles/c65y1z04y4mro",
+      "date": "2026-12-10T10:30:37.000Z"
+    },
+    {
+      "source": "BBC Sport",
+      "title": "Hollioake leaves Kent to become Surrey head coach",
+      "link": "https://www.bbc.co.uk/sport/cricket/articles/cm8x0g5r2zzvo",
+      "date": "2026-12-10T10:01:00.000Z"
     },
     {
       "source": "ESPNcricinfo",
-      "title": "New Zealand battle after Jack Clayton leads Australia to 379",
-      "link": "https://www.cricinfo.com/ci/content/story/1566309.html?ex_cid=OTC-RSS",
-      "date": "2026-12-10T07:24:33.000Z"
+      "title": "Bangladesh desperate to break duck as gruelling tour moves to T20 leg",
+      "link": "https://www.cricinfo.com/ci/content/story/1566259.html?ex_cid=OTC-RSS",
+      "date": "2026-12-10T09:01:59.000Z"
     },
     {
       "source": "ESPNcricinfo",
@@ -27,7 +117,7 @@
     },
     {
       "source": "BBC Sport",
-      "title": "Rizwan claims Pakistan police seized his phone in London",
+      "title": "Rizwan claims Pakistan police took phone against his will during England tour",
       "link": "https://www.bbc.co.uk/sport/cricket/articles/cm8e01j70jw3o",
       "date": "2026-12-10T06:14:18.000Z"
     },
@@ -44,252 +134,162 @@
       "date": "2026-12-10T02:58:58.000Z"
     },
     {
-      "source": "ESPNcricinfo",
-      "title": "Bangladesh desperate to break duck as gruelling tour moves to T20 leg",
-      "link": "https://www.cricinfo.com/ci/content/story/1566259.html?ex_cid=OTC-RSS",
-      "date": "2026-12-09T20:22:12.000Z"
+      "source": "BBC Sport",
+      "title": "South Africa chase 209 to beat Bangladesh in first T20 - scorecard",
+      "link": "https://www.bbc.co.uk/sport/cricket/scorecard/e-237005",
+      "date": "2026-12-10T00:00:00.000Z"
     },
     {
       "source": "ESPNcricinfo",
       "title": "Tom Haines named Sussex's County Championship captain",
       "link": "https://www.cricinfo.com/ci/content/story/1566281.html?ex_cid=OTC-RSS",
       "date": "2026-12-09T18:37:29.000Z"
-    },
-    {
-      "source": "ESPNcricinfo",
-      "title": "RR-DC Jaiswal trade in limbo as deadline passes",
-      "link": "https://www.cricinfo.com/ci/content/story/1566269.html?ex_cid=OTC-RSS",
-      "date": "2026-12-09T17:56:49.000Z"
-    },
-    {
-      "source": "BBC Sport",
-      "title": "Sussex appoint Haines as new red-ball captain",
-      "link": "https://www.bbc.co.uk/sport/cricket/articles/c60qj2x8d5y4o",
-      "date": "2026-12-09T17:24:40.000Z"
-    },
-    {
-      "source": "ESPNcricinfo",
-      "title": "Atkinson four-for, Cox 79 on low-intensity first day for England",
-      "link": "https://www.cricinfo.com/ci/content/story/1566271.html?ex_cid=OTC-RSS",
-      "date": "2026-12-09T16:46:35.000Z"
-    },
-    {
-      "source": "ESPNcricinfo",
-      "title": "Atkinson reclaims new-ball role ahead of Johannesburg Test",
-      "link": "https://www.cricinfo.com/ci/content/story/1566268.html?ex_cid=OTC-RSS",
-      "date": "2026-12-09T16:17:49.000Z"
-    },
-    {
-      "source": "ESPNcricinfo",
-      "title": "Sooryavanshi to captain Bihar in Vijay Hazare Trophy",
-      "link": "https://www.cricinfo.com/ci/content/story/1566264.html?ex_cid=OTC-RSS",
-      "date": "2026-12-09T15:59:18.000Z"
-    },
-    {
-      "source": "ESPNcricinfo",
-      "title": "Satghare, Rana skittle South Africa for 276",
-      "link": "https://www.cricinfo.com/ci/content/story/1566267.html?ex_cid=OTC-RSS",
-      "date": "2026-12-09T15:57:53.000Z"
-    },
-    {
-      "source": "BBC Sport",
-      "title": "Bowlers shine but familiar errors hurt England in warm-up",
-      "link": "https://www.bbc.co.uk/sport/cricket/articles/cvze72kld87go",
-      "date": "2026-12-09T15:43:00.000Z"
-    },
-    {
-      "source": "BBC Sport",
-      "title": "When is the next Ashes series?",
-      "link": "https://www.bbc.co.uk/sport/cricket/articles/cql4dv4yxg9o",
-      "date": "2026-12-09T14:14:15.000Z"
-    },
-    {
-      "source": "ESPNcricinfo",
-      "title": "Stokes: Entering IPL auction was last-minute call",
-      "link": "https://www.cricinfo.com/ci/content/story/1566244.html?ex_cid=OTC-RSS",
-      "date": "2026-12-09T12:44:53.000Z"
-    },
-    {
-      "source": "ESPNcricinfo",
-      "title": "'It personifies what we're about' - Ravindra hails 'the Kiwi way'",
-      "link": "https://www.cricinfo.com/ci/content/story/1566239.html?ex_cid=OTC-RSS",
-      "date": "2026-12-09T12:28:02.000Z"
-    },
-    {
-      "source": "ESPNcricinfo",
-      "title": "Derbyshire bring in Connor Esterhuizen for 2027 season",
-      "link": "https://www.cricinfo.com/ci/content/story/1566232.html?ex_cid=OTC-RSS",
-      "date": "2026-12-09T12:23:16.000Z"
-    },
-    {
-      "source": "ESPNcricinfo",
-      "title": "Cummins booed to the crease, but runs bring cheers",
-      "link": "https://www.cricinfo.com/ci/content/story/1566224.html?ex_cid=OTC-RSS",
-      "date": "2026-12-09T11:35:46.000Z"
-    },
-    {
-      "source": "BBC Sport",
-      "title": "Derbyshire sign South Africa batsman Esterhuizen",
-      "link": "https://www.bbc.co.uk/sport/cricket/articles/cqy4j211k0zeo",
-      "date": "2026-12-09T10:54:57.000Z"
-    },
-    {
-      "source": "BBC Sport",
-      "title": "Boos for Australia captain Cummins on Test return",
-      "link": "https://www.bbc.co.uk/sport/cricket/articles/cvwy02kz20jko",
-      "date": "2026-12-09T10:38:24.000Z"
-    },
-    {
-      "source": "BBC Sport",
-      "title": "Jersey suffer Uganda loss in World Cup qualifier",
-      "link": "https://www.bbc.co.uk/sport/cricket/articles/cw7725e5p1xno",
-      "date": "2026-12-09T10:16:24.000Z"
     }
   ],
   "football": [
     {
       "source": "BBC Sport",
-      "title": "Hibs seek SFA clarification over ref calls - gossip",
-      "link": "https://www.bbc.co.uk/sport/football/articles/cm3vgyprgglno",
-      "date": "2026-12-10T07:31:14.000Z"
+      "title": "Have Newcastle made a mistake letting Woltemade go?",
+      "link": "https://www.bbc.co.uk/sport/football/articles/c6kgvpdy1jd9o",
+      "date": "2026-12-11T07:45:43.000Z"
     },
     {
       "source": "BBC Sport",
-      "title": "'King of Europe' - Mbappe stars under 'classic Mourinho'",
-      "link": "https://www.bbc.co.uk/sport/football/articles/c6q8lp8yenj2o",
-      "date": "2026-12-10T07:01:05.000Z"
+      "title": "Too late to sign Fernandes? FPL gameweek 15 dilemmas",
+      "link": "https://www.bbc.co.uk/sport/football/articles/cr868ey95edeo",
+      "date": "2026-12-11T07:44:16.000Z"
+    },
+    {
+      "source": "BBC Sport",
+      "title": "Hogh thanks Celtic team-mates for penalty trust - gossip",
+      "link": "https://www.bbc.co.uk/sport/football/articles/ckvg2ddd8plpo",
+      "date": "2026-12-11T07:39:07.000Z"
+    },
+    {
+      "source": "BBC Sport",
+      "title": "'Today might be the last day' - the bond between Bronze & Putellas",
+      "link": "https://www.bbc.co.uk/sport/football/articles/cv62pnej4jr7o",
+      "date": "2026-12-11T06:57:16.000Z"
     },
     {
       "source": "BBC Sport",
       "title": "Who am I? Plus today's other quizzes",
-      "link": "https://www.bbc.co.uk/sport/football/articles/c6vg2zegee3po",
-      "date": "2026-12-10T06:37:53.000Z"
+      "link": "https://www.bbc.co.uk/sport/football/articles/cmlye7dex5n9o",
+      "date": "2026-12-11T06:48:14.000Z"
     },
     {
       "source": "BBC Sport",
-      "title": "Arsenal equal unwanted 63-year record as winless run goes on",
-      "link": "https://www.bbc.co.uk/sport/football/articles/cmy0x20j9kq7o",
-      "date": "2026-12-10T00:19:27.000Z"
+      "title": "Professional footballers face 'double the risk' of motor neurone disease",
+      "link": "https://www.bbc.co.uk/news/articles/c6782k9gx8e5o",
+      "date": "2026-12-11T00:18:04.000Z"
     },
     {
       "source": "BBC Sport",
-      "title": "How Liverpool's comeback kings were dethroned",
-      "link": "https://www.bbc.co.uk/sport/football/articles/c9m2jp2zg5y3o",
-      "date": "2026-12-10T00:18:14.000Z"
+      "title": "San Siro day out turns into nightmare, but Sunderland 'still growing'",
+      "link": "https://www.bbc.co.uk/sport/football/articles/cxr5gjzg5jp6o",
+      "date": "2026-12-10T23:55:41.000Z"
     },
     {
       "source": "BBC Sport",
-      "title": "What went wrong for Liverpool late on against Porto?",
-      "link": "https://www.bbc.co.uk/sport/videos/cwz0k20kkmzzo",
-      "date": "2026-12-09T23:42:00.000Z"
+      "title": "'Non-negotiable' - Frank rules out January Palace exit for Mateta",
+      "link": "https://www.bbc.co.uk/sport/football/articles/c6ewvqjw4keyo",
+      "date": "2026-12-10T23:39:26.000Z"
     },
     {
       "source": "BBC Sport",
-      "title": "How 'ruthless' Real Madrid were able to beat Arsenal",
-      "link": "https://www.bbc.co.uk/sport/football/videos/cm930x0q31wyo",
-      "date": "2026-12-09T23:17:37.000Z"
+      "title": "Chelsea in race for Nusa - Friday's gossip",
+      "link": "https://www.bbc.co.uk/sport/football/articles/cmlyjx20e09wo",
+      "date": "2026-12-10T22:25:55.000Z"
     },
     {
       "source": "BBC Sport",
-      "title": "Arsenal end pursuit of Vinicius Jr - Thursday gossip",
-      "link": "https://www.bbc.co.uk/sport/football/articles/c6d91pw87nq8o",
-      "date": "2026-12-09T22:40:46.000Z"
+      "title": "Will Celtic take Europa League chance after another late winner?",
+      "link": "https://www.bbc.co.uk/sport/football/articles/c5vg2lk8km4eo",
+      "date": "2026-12-10T22:11:50.000Z"
     },
     {
       "source": "BBC Sport",
-      "title": "Pepi nets late equaliser as PSV hold Atletico",
-      "link": "https://www.bbc.co.uk/sport/football/videos/cwyvd19p94geo",
-      "date": "2026-12-09T22:30:10.000Z"
+      "title": "Sutton's predictions v The Twang frontman Phil Etheridge",
+      "link": "https://www.bbc.co.uk/sport/football/articles/c6kgvyp91vwwo",
+      "date": "2026-12-10T17:35:20.000Z"
     },
     {
       "source": "BBC Sport",
-      "title": "Liverpool stunned as Porto fight back to win at Anfield",
-      "link": "https://www.bbc.co.uk/sport/football/videos/cv7025n3lx3jo",
-      "date": "2026-12-09T22:26:09.000Z"
+      "title": "VAR-style manager challenges trial confirmed for EFL Trophy",
+      "link": "https://www.bbc.co.uk/sport/football/articles/cqj6lnnlj0w2o",
+      "date": "2026-12-10T17:00:05.000Z"
     },
     {
       "source": "BBC Sport",
-      "title": "Beier scores stoppage-time winner as Dortmund beat Inter",
-      "link": "https://www.bbc.co.uk/sport/football/videos/ck20vdj71v6go",
-      "date": "2026-12-09T22:21:31.000Z"
+      "title": "Six sides discover Women's World Cup play-off fate",
+      "link": "https://www.bbc.co.uk/sport/football/articles/c6regl995y24o",
+      "date": "2026-12-10T15:43:52.000Z"
     },
     {
       "source": "BBC Sport",
-      "title": "AEK Athens strike late to grab dramatic draw against Galatasaray",
-      "link": "https://www.bbc.co.uk/sport/football/videos/cr1ewq9ppw6qo",
-      "date": "2026-12-09T22:19:05.000Z"
+      "title": "Alalshikh visits Derby in effort to revive takeover",
+      "link": "https://www.bbc.co.uk/sport/football/articles/cjdx1dl4zqgno",
+      "date": "2026-12-10T15:19:18.000Z"
     },
     {
       "source": "BBC Sport",
-      "title": "Real Madrid beat Arsenal in six-goal Champions League thriller",
-      "link": "https://www.bbc.co.uk/sport/football/videos/cmx2rvl9n63xo",
-      "date": "2026-12-09T22:17:22.000Z"
+      "title": "Are West Ham's top-two hopes over before Christmas?",
+      "link": "https://www.bbc.co.uk/sport/football/articles/c84gn5yd6qq2o",
+      "date": "2026-12-10T14:09:46.000Z"
     },
     {
       "source": "BBC Sport",
-      "title": "Hojlund and De Bruyne score as Napoli seal vital win against Brugge",
-      "link": "https://www.bbc.co.uk/sport/football/videos/cm1j67klpg04o",
-      "date": "2026-12-09T22:08:02.000Z"
+      "title": "Galbraith 'wasn't ready' for Man Utd pressure",
+      "link": "https://www.bbc.co.uk/sport/football/articles/cjwy523317qyo",
+      "date": "2026-12-10T14:08:50.000Z"
     },
     {
       "source": "BBC Sport",
-      "title": "Five-star Slavia Prague shock Bayern Munich in eight-goal thriller",
-      "link": "https://www.bbc.co.uk/sport/football/videos/cw772meljzyno",
-      "date": "2026-12-09T22:05:16.000Z"
+      "title": "'We knew how to exploit their DNA' - how Mourinho undid Arsenal's press",
+      "link": "https://www.bbc.co.uk/sport/football/articles/cmq8l10qykl3o",
+      "date": "2026-12-10T13:47:11.000Z"
     },
     {
       "source": "BBC Sport",
-      "title": "Bratislava remain only winless team after defeat to Shakhtar",
-      "link": "https://www.bbc.co.uk/sport/football/videos/cry861lxdd45o",
-      "date": "2026-12-09T22:03:55.000Z"
+      "title": "Man Utd unlikely to get Wilcox replacement before transfer window shuts",
+      "link": "https://www.bbc.co.uk/sport/football/articles/c6g7l42881vvo",
+      "date": "2026-12-10T13:00:11.000Z"
     },
     {
       "source": "BBC Sport",
-      "title": "'Arsenal absolutely stunned!' Real Madrid score twice inside four minutes",
-      "link": "https://www.bbc.co.uk/sport/football/videos/cx4gnvn9ddzro",
-      "date": "2026-12-09T21:59:44.000Z"
+      "title": "Mbappe proves he is still 'king of Europe' with 'magic' display",
+      "link": "https://www.bbc.co.uk/sport/football/articles/c6q8lp8yenj2o",
+      "date": "2026-12-10T12:12:03.000Z"
     },
     {
       "source": "BBC Sport",
-      "title": "Barcelona strike late to beat Manchester City",
-      "link": "https://www.bbc.co.uk/sport/football/videos/ck0jx65p8l3vo",
-      "date": "2026-12-09T21:59:38.000Z"
+      "title": "Emery signs new Villa deal until 2031",
+      "link": "https://www.bbc.co.uk/sport/football/articles/c6z0v0r9n5vko",
+      "date": "2026-12-10T11:03:43.000Z"
     },
     {
       "source": "BBC Sport",
-      "title": "Villa fall short of impressive win as PSG snatch late draw",
-      "link": "https://www.bbc.co.uk/sport/football/videos/cw8dvl5pjn92o",
-      "date": "2026-12-09T21:59:35.000Z"
+      "title": "'Understated' Bannan set for 500th Sheff Wed game",
+      "link": "https://www.bbc.co.uk/sport/football/articles/c5zjr2z979vyo",
+      "date": "2026-12-10T10:51:40.000Z"
     },
     {
       "source": "BBC Sport",
-      "title": "Man Utd hang on for stuttering draw against Leipzig",
-      "link": "https://www.bbc.co.uk/sport/football/videos/cx1l0975vpe6o",
-      "date": "2026-12-09T21:59:33.000Z"
+      "title": "Bristol City sack Skubala after Derby defeat",
+      "link": "https://www.bbc.co.uk/sport/football/articles/cwj0l5rlpe80o",
+      "date": "2026-12-10T10:35:53.000Z"
     },
     {
       "source": "BBC Sport",
-      "title": "Norwich City boss Clement diagnosed with cancer",
-      "link": "https://www.bbc.co.uk/sport/football/articles/cm8x0wn0pp0qo",
-      "date": "2026-12-09T17:37:23.000Z"
+      "title": "How to follow the Premier League on the BBC this weekend",
+      "link": "https://www.bbc.co.uk/sport/football/articles/cp30ggvqj0do",
+      "date": "2026-12-10T10:03:41.000Z"
     },
     {
       "source": "BBC Sport",
-      "title": "Former Rangers boss Clement diagnosed with cancer",
-      "link": "https://www.bbc.co.uk/sport/football/articles/cm8x0wn0pp0qo",
-      "date": "2026-12-09T17:37:23.000Z"
-    },
-    {
-      "source": "BBC Sport",
-      "title": "'Built for her' - Brighton unveil updated women's stadium plans",
-      "link": "https://www.bbc.co.uk/sport/football/articles/cwz0k2442pdro",
-      "date": "2026-12-09T17:10:14.000Z"
-    },
-    {
-      "source": "BBC Sport",
-      "title": "One in five women unpaid at recent international tournaments",
-      "link": "https://www.bbc.co.uk/sport/football/articles/cmkgdp49n9k4o",
-      "date": "2026-12-09T17:01:50.000Z"
+      "title": "Who is close to a yellow-card suspension in Champions League?",
+      "link": "https://www.bbc.co.uk/sport/football/articles/c54g1vpypgw3o",
+      "date": "2026-12-10T08:28:00.000Z"
     }
   ]
 }
